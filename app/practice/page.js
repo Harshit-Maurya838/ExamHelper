@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import awsSet from "../../data/aws-clf-c02.json";
-import { validateSet } from "../../lib/validate.mjs";
+import { parseSetText, validateSet } from "../../lib/validate.mjs";
 import { Footer, TopBar } from "../chrome";
 import { Staple } from "../SampleSheet";
 import s from "../notes.module.css";
@@ -300,8 +300,7 @@ function Importer({ onImport }) {
 
   const load = (raw) => {
     try {
-      // Tolerate an AI wrapping its reply in ```json fences.
-      const set = validateSet(JSON.parse(raw.trim().replace(/^```(?:json)?\s*|```$/g, "")));
+      const set = parseSetText(raw);
       onImport(set);
       setText("");
       setMsg({ ok: true, text: `Added "${set.title}" with ${set.questions.length} questions. It's above, ready to practise.` });
@@ -317,7 +316,7 @@ function Importer({ onImport }) {
       <ol className={p.steps}>
         <li>Copy the prompt below.</li>
         <li>Open any AI chat (Claude, ChatGPT, Gemini…), attach your syllabus or question paper PDF, and paste the prompt.</li>
-        <li>Save the JSON it gives you as a <code>.json</code> file and upload it, or paste it in the box.</li>
+        <li>If the AI gives you a file, upload it. If it gives you JSON text in the chat, copy it and paste it into the box below.</li>
       </ol>
       <div className={p.promptHead}>
         <h3 className={p.tocHead}>The prompt</h3>
@@ -335,10 +334,28 @@ function Importer({ onImport }) {
       </div>
       <pre className={p.prompt} tabIndex={0}>{AI_PROMPT}</pre>
 
-      <h3 className={p.tocHead}>Upload or paste the JSON</h3>
+      <h3 className={p.tocHead}>Got a file? Upload it</h3>
       <input className={p.file} type="file" aria-label="Upload a JSON file" accept=".json,application/json" onChange={(e) => e.target.files[0]?.text().then(load).finally(() => (e.target.value = ""))} />
-      <textarea className={p.paste} rows={6} aria-label="Paste JSON" placeholder='{"title": "...", "questions": [...]}' value={text} onChange={(e) => setText(e.target.value)} />
-      <button className={s.cta} disabled={!text.trim()} onClick={() => load(text)}>Add pasted set</button>
+
+      <div className={p.promptHead}>
+        <h3 className={p.tocHead}><label htmlFor="paste-json">Got JSON text in the chat? Paste it here</label></h3>
+        <button
+          className={p.btn}
+          onClick={() =>
+            navigator.clipboard.readText().then(
+              (t) => setText(t),
+              () => setMsg({ ok: false, text: "Couldn't read the clipboard. Tap in the box and paste instead." })
+            )
+          }
+        >
+          Paste from clipboard
+        </button>
+      </div>
+      <textarea id="paste-json" className={p.paste} rows={10} placeholder={'Paste the whole reply from the AI, starting with {"title": ...\n(extra text or ```json fences around it are fine)'} value={text} onChange={(e) => setText(e.target.value)} />
+      <div className={p.actions}>
+        <button className={s.cta} disabled={!text.trim()} onClick={() => load(text)}>Add pasted set</button>
+        {text && <button className={p.quiet} onClick={() => setText("")}>Clear</button>}
+      </div>
       <div aria-live="polite">{msg && <p className={s.penNote}>{msg.text}</p>}</div>
       <p className={p.sheetFoot}>Sets are saved in this browser&apos;s local storage only. Clearing site data removes them.</p>
     </section>

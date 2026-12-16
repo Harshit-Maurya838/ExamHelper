@@ -19,3 +19,27 @@ export const TopBar = ({ width }) => (
     </nav>
   </header>
 );
+
+const DEV = [
+  ["GitHub", "https://github.com/Harshit-Maurya838"],
+  ["LinkedIn", "https://www.linkedin.com/in/44-harshit-maurya"],
+  ["X", "https://x.com/HarshitOnLinux"],
+];
+
+export const Footer = ({ width }) => (
+  <footer className={s.foot} style={width ? { maxWidth: width } : undefined}>
+    <p>
+      The questions are original practice questions written in the exam&apos;s style. They are not real AWS exam questions. ExamHelper is free and open source.
+    </p>
+    <p className={s.footLinks}>
+      <a href={REPO} target="_blank" rel="noreferrer"><Star /> Star on GitHub</a>
+      <a href={`${REPO}/issues/new`} target="_blank" rel="noreferrer">Report a problem</a>
+    </p>
+    <p className={s.dev}>
+      Made by <span className={s.devName}>Harshit Maurya</span>
+      {DEV.map(([label, href]) => (
+        <a key={label} href={href} target="_blank" rel="noreferrer">{label}</a>
+      ))}
+    </p>
+  </footer>
+);

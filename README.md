@@ -28,3 +28,7 @@ npm test        # checks the JSON validator and the built-in set
 To rebuild the built-in set from the PDF: `pdftotext -layout AWS_CLF-C02_Practice_Sessions_1-11.pdf q.txt && python3 scripts/pdf-to-json.py q.txt > data/aws-clf-c02.json`
 
 Found a problem? [Open an issue](https://github.com/Harshit-Maurya838/ExamHelper/issues/new). Like it? Star the repo ⭐
+
+## Developer
+
+Made by Harshit Maurya: [GitHub](https://github.com/Harshit-Maurya838) · [LinkedIn](https://www.linkedin.com/in/44-harshit-maurya) · [X](https://x.com/HarshitOnLinux)

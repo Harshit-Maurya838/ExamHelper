@@ -2,7 +2,7 @@ import Link from "next/link";
 import awsSet from "../data/aws-clf-c02.json";
 import SampleSheet, { Staple } from "./SampleSheet";
 import s from "./notes.module.css";
-import { REPO, Star, TopBar } from "./chrome";
+import { Footer, TopBar } from "./chrome";
 
 const questions = awsSet.questions;
 const sessions = [...new Set(questions.map((q) => q.section))].map((name) => {
@@ -113,15 +113,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className={s.foot}>
-        <p>
-          The questions are original practice questions written in the exam&apos;s style. They are not real AWS exam questions. ExamHelper is free and open source.
-        </p>
-        <p className={s.footLinks}>
-          <a href={REPO} target="_blank" rel="noreferrer"><Star /> Star on GitHub</a>
-          <a href={`${REPO}/issues/new`} target="_blank" rel="noreferrer">Report a problem</a>
-        </p>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -164,6 +164,8 @@
 .foot p { margin: 0; max-width: 62ch; }
 .footLinks { display: flex; gap: 22px; }
 .footLinks a { display: inline-flex; gap: 6px; align-items: center; }
+.foot .dev { max-width: none; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-top: 12px; border-top: 1px dashed rgba(28, 27, 25, 0.25); }
+.devName { margin-left: -12px; font-family: var(--f-pen), cursive; font-weight: 700; font-size: 19px; color: var(--blue); text-shadow: none; }
 
 @media (max-width: 860px) {
   .hero, .contents { grid-template-columns: 1fr; }

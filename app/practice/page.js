@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import awsSet from "../../data/aws-clf-c02.json";
 import { validateSet } from "../../lib/validate.mjs";
-import { TopBar } from "../chrome";
+import { Footer, TopBar } from "../chrome";
 import { Staple } from "../SampleSheet";
 import s from "../notes.module.css";
 import p from "./practice.module.css";
@@ -88,6 +88,7 @@ export default function Practice() {
           </>
         )}
       </main>
+      <Footer width={860} />
     </div>
   );
 }

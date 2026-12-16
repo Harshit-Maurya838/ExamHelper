@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FEATURED as FEATURED_RAW } from "../../data/featured";
-import { decodeSet } from "../../lib/share.mjs";
 import { parseSetText, validateSet } from "../../lib/validate.mjs";
 import { Footer, TopBar } from "../chrome";
 import { Staple } from "../SampleSheet";
@@ -11,7 +10,6 @@ import { Exam, ExamResult, ExamSetup } from "./Exam";
 import Options, { LETTERS } from "./Options";
 import p from "./practice.module.css";
 import PrintView from "./PrintView";
-import { SharedImport, SharePanel } from "./Share";
 import { plural, sectionsOf, shuffle } from "./util";
 
 const STORAGE_KEY = "examhelper.sets";
@@ -51,7 +49,6 @@ export default function Practice() {
   // What replaces the set list: { kind: "quiz" | "setup" | "exam" | "result" | "print", ... }; null shows the list.
   const [mode, setMode] = useState(null);
   const [active, setActive] = useState(FEATURED[0].id); // which tab is open: a set id, or OWN
-  const [pendingShare, setPendingShare] = useState(null); // { set } or { error } from a #share= link
 
   useEffect(() => {
     try {
@@ -59,16 +56,8 @@ export default function Practice() {
     } catch {
       setUserSets([]);
     }
-    // "#own" comes from the landing page's "Bring your own syllabus"; "#share=..." is a set shared by link.
-    const fromHash = () => {
-      const h = window.location.hash;
-      if (h === "#own") setActive(OWN);
-      if (!h.startsWith("#share=")) return;
-      setActive(OWN);
-      setMode(null);
-      decodeSet(h.slice(7)).then((set) => setPendingShare({ set }), () => setPendingShare({ error: true }));
-      history.replaceState(null, "", "/practice"); // keep the long code out of the address bar and history
-    };
+    // The landing page's "Bring your own syllabus" links to /practice#own.
+    const fromHash = () => window.location.hash === "#own" && setActive(OWN);
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
@@ -138,27 +127,13 @@ export default function Practice() {
                   }
                 />
               ) : (
-                <>
-                  {pendingShare && (
-                    <SharedImport
-                      pending={pendingShare}
-                      onDismiss={() => setPendingShare(null)}
-                      onAdd={() => {
-                        const id = `set-${Date.now()}`;
-                        saveUserSets([...userSets, { ...pendingShare.set, id }]);
-                        setPendingShare(null);
-                        setActive(id);
-                      }}
-                    />
-                  )}
-                  <Importer
-                    onImport={(set) => {
-                      const id = `set-${Date.now()}`;
-                      saveUserSets([...userSets, { ...set, id }]);
-                      setActive(id); // jump straight to the new set
-                    }}
-                  />
-                </>
+                <Importer
+                  onImport={(set) => {
+                    const id = `set-${Date.now()}`;
+                    saveUserSets([...userSets, { ...set, id }]);
+                    setActive(id); // jump straight to the new set
+                  }}
+                />
               );
             })()}
           </>
@@ -211,7 +186,6 @@ function SetTabs({ featured, own, active, onSelect }) {
 
 function SetSheet({ set, onStart, onMock, onPrint, onDelete, panelOf }) {
   const sections = useMemo(() => sectionsOf(set), [set]);
-  const [sharing, setSharing] = useState(false);
   return (
     <section className={`${s.sheet} ${p.setSheet}`} aria-label={set.title} role="tabpanel" id={`panel-${panelOf}`} aria-labelledby={`tab-${panelOf}`}>
       <Staple className={s.staple} />
@@ -226,9 +200,7 @@ function SetSheet({ set, onStart, onMock, onPrint, onDelete, panelOf }) {
       </div>
       <p className={p.tools}>
         <button className={p.quiet} onClick={onPrint}>Print or save as PDF</button>
-        {!set.featured && <button className={p.quiet} onClick={() => setSharing(!sharing)} aria-expanded={sharing}>Share with classmates</button>}
       </p>
-      {sharing && <SharePanel set={set} onClose={() => setSharing(false)} />}
       {sections.length > 1 && (
         <>
           <h3 className={p.tocHead}>Or practise one section</h3>

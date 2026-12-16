@@ -32,7 +32,8 @@ There are no accounts, no server and no database. Any syllabus becomes a practic
 - Free and open source. "Report a problem" links to GitHub issues, and there is a link to star the repo at github.com/Harshit-Maurya838/ExamHelper.
 - Works offline: `public/sw.js` caches both pages and their assets on the first visit (production only). Bump its `VERSION` whenever you change it.
 - Uploaded JSON is untrusted and is checked by `lib/validate.mjs`.
-- Built: a timed mock exam (optional negative marking; a scaled-score estimate for featured sets with an `exam` preset), sharing your own sets by link or QR code (the set travels in the `#share=` hash, so no server), and print or save as PDF.
+- Built: a timed mock exam (optional negative marking; a scaled-score estimate for featured sets with an `exam` preset), and print or save as PDF.
+- Sharing sets by link is switched off for now: a link carrying a whole set is too long (~7,000 characters for 50 questions). The removed code is in git history (commit 2027007). If it comes back, decide first between sending the .json file and short links backed by storage.
 - Undecided: progress saved across sessions, spaced review, and a weak-topic report.
 
 ## Evidence on Hand

@@ -107,15 +107,7 @@ main.main { max-width: 860px; margin: 0 auto; padding: 28px 24px 72px; }
 .review { list-style: none; margin: 0; padding: 0; }
 .reviewItem { padding: 6px 0 18px; border-bottom: 1px dashed rgba(28, 27, 25, 0.35); }
 
-/* Share */
 .tools { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; }
-.share { margin: 14px 0 0; padding: 14px 16px; background: #fff; border: 1.5px dashed var(--toner); border-radius: 2px; }
-.share .hint { margin: 0 0 10px; }
-.shareLink { width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 8px 10px; font: 13px ui-monospace, "Courier New", monospace; color: var(--toner-soft); background: var(--sheet); border: 1.5px solid var(--toner); border-radius: 2px; }
-.qr { margin: 16px 0 0; display: grid; justify-items: start; gap: 6px; font-size: 14px; color: var(--toner-soft); }
-.qr img { width: 220px; height: 220px; image-rendering: pixelated; border: 1.5px solid var(--toner); background: #fff; }
-.sharedBox { margin: 0 0 24px; padding: 16px 18px; background: #fff; border: 2px solid var(--toner); border-radius: 3px 5px 3px 6px; box-shadow: 0 0 0 4px var(--hl); }
-.sharedBox .tocHead { margin-top: 0; }
 
 /* Print / PDF paper */
 .paper { margin: 20px 0 0; padding: 36px 40px; background: #fff; border: 1px solid rgba(28, 27, 25, 0.2); font: 16px/1.5 var(--f-print), serif; color: #000; text-shadow: none; }

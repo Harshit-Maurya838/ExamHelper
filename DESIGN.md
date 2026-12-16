@@ -100,7 +100,6 @@ Both surfaces use this system. The landing page (`/`, Persuade) uses it at full 
 - **Score**: the result is written in red pen (Kalam 700, 48-72px), ringed with a hand-drawn loop and tilted -4deg, like a teacher's mark.
 - **Marking**: a single-answer question is marked the moment you pick it. A "Choose TWO" question waits for "Check answer".
 - **Mock exam**: a countdown in Archivo 900 in the running head (it turns red-pen under 5 minutes) and a palette of numbered squares (answered ones are filled toner, the current one is ringed in highlighter). Marking waits until submit, then the review reuses the same pen marks.
-- **Share panel**: a dashed toner box holding the link, Copy link (highlighter button), Share… and a QR code.
 - **Print paper**: plain black on white in Tinos, with Archivo section heads. The top bar and footer are hidden in print, and the answer key starts on a new page.
 
 **Key Characteristics:**

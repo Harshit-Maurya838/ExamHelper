@@ -6,7 +6,6 @@ Practise multiple-choice exam questions in the browser. There is no database: qu
 - **Practice:** all questions in order, shuffled, or one section. You see the answer and explanation after each question, and at the end you can retry the ones you got wrong.
 - **Timed mock exam:** choose the number of questions, the time and optional negative marking (−¼, −⅓ or −1). Answers are marked at the end, like a real exam. You can move between questions, the exam submits itself when time runs out, and you can review every miss. A full-length AWS mock (65 questions in 90 minutes) also gives a rough scaled score against the 700 pass mark.
 - **Works offline:** after one visit, the site opens and works with no internet, and it can be installed to a phone's home screen.
-- **Share with classmates:** your own sets can be shared as a link (and a QR code for smaller sets). The whole set is packed into the link, so nothing is uploaded.
 - **Print or save as PDF:** any set as a clean question paper, with the answer key at the end.
 - **Bring your own set:** copy the prompt shown on the page, give it to any AI chat along with your syllabus or question PDF, then upload or paste the JSON it returns.
 
@@ -33,7 +32,7 @@ To feature a new set:
 
 The site is fully static: every page is pre-rendered, and there is no database or server code.
 
-**Vercel (recommended):** import the GitHub repo at vercel.com/new and keep the defaults. No environment variables are needed. Vercel's production domain is used for share links, the sitemap and robots.txt.
+**Vercel (recommended):** import the GitHub repo at vercel.com/new and keep the defaults. No environment variables are needed. Vercel's production domain is used for social previews, the sitemap and robots.txt.
 
 **Custom domain or another host:** set `NEXT_PUBLIC_SITE_URL` (e.g. `https://examhelper.example.com`) before building, then:
 

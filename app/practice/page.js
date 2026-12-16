@@ -9,7 +9,8 @@ import s from "../notes.module.css";
 import p from "./practice.module.css";
 
 const STORAGE_KEY = "examhelper.sets";
-const BUILTIN = { id: "builtin-aws", builtin: true, ...validateSet(awsSet) };
+const BUILTIN = { id: "builtin-aws", builtin: true, short: "AWS Cloud Practitioner", ...validateSet(awsSet) };
+const OWN = "own"; // tab id of "Add your own set"
 const LETTERS = "ABCDEFGH";
 
 const AI_PROMPT = `You are helping me build a practice quiz. Read the syllabus or question paper I have attached and reply with ONLY valid JSON (no markdown code fences, no extra text) in exactly this format:
@@ -52,6 +53,7 @@ const PenLoop = () => (
 export default function Practice() {
   const [userSets, setUserSets] = useState([]);
   const [quiz, setQuiz] = useState(null); // { key, title, questions }
+  const [active, setActive] = useState(BUILTIN.id); // which tab is open: a set id, or OWN
 
   useEffect(() => {
     try {
@@ -59,6 +61,11 @@ export default function Practice() {
     } catch {
       setUserSets([]);
     }
+    // The landing page's "Bring your own syllabus" links to /practice#own.
+    const fromHash = () => window.location.hash === "#own" && setActive(OWN);
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
   }, []);
 
   const saveUserSets = (sets) => {
@@ -76,15 +83,39 @@ export default function Practice() {
           <>
             <h1 className={p.h1}>Your question sets</h1>
             <p className={p.intro}>Pick a set and practise. Everything stays in this browser: no account, no server.</p>
-            {[BUILTIN, ...userSets].map((set) => (
-              <SetSheet
-                key={set.id}
-                set={set}
-                onStart={(questions, label) => setQuiz({ key: Date.now(), title: `${set.title} · ${label}`, questions })}
-                onDelete={set.builtin ? null : () => confirm(`Delete "${set.title}" from this browser?`) && saveUserSets(userSets.filter((x) => x.id !== set.id))}
-              />
-            ))}
-            <Importer onImport={(set) => saveUserSets([...userSets, { ...set, id: `set-${Date.now()}` }])} />
+            <SetTabs
+              tabs={[...[BUILTIN, ...userSets].map((x) => ({ id: x.id, label: x.short || x.title, count: x.questions.length })), { id: OWN, label: "Add your own set", add: true }]}
+              active={active}
+              onSelect={setActive}
+            />
+            {(() => {
+              const set = [BUILTIN, ...userSets].find((x) => x.id === active);
+              return set ? (
+                <SetSheet
+                  key={set.id}
+                  set={set}
+                  panelOf={set.id}
+                  onStart={(questions, label) => setQuiz({ key: Date.now(), title: `${set.title} · ${label}`, questions })}
+                  onDelete={
+                    set.builtin
+                      ? null
+                      : () => {
+                          if (!confirm(`Delete "${set.title}" from this browser?`)) return;
+                          saveUserSets(userSets.filter((x) => x.id !== set.id));
+                          setActive(BUILTIN.id);
+                        }
+                  }
+                />
+              ) : (
+                <Importer
+                  onImport={(set) => {
+                    const id = `set-${Date.now()}`;
+                    saveUserSets([...userSets, { ...set, id }]);
+                    setActive(id); // jump straight to the new set
+                  }}
+                />
+              );
+            })()}
           </>
         )}
       </main>
@@ -93,7 +124,42 @@ export default function Practice() {
   );
 }
 
-function SetSheet({ set, onStart, onDelete }) {
+// Tabs to move between sets. Arrow keys move along the row, as with standard tabs.
+function SetTabs({ tabs, active, onSelect }) {
+  const listRef = useRef(null);
+  // Keep the open tab visible: after adding a set the page may be scrolled down, and on phones the row scrolls sideways.
+  useEffect(() => {
+    listRef.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [active]);
+  const onKeyDown = (e) => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!k) return;
+    const i = (tabs.findIndex((t) => t.id === active) + k + tabs.length) % tabs.length;
+    onSelect(tabs[i].id);
+    e.currentTarget.querySelectorAll("[role=tab]")[i].focus();
+  };
+  return (
+    <div className={p.tabs} ref={listRef} role="tablist" aria-label="Question sets" onKeyDown={onKeyDown}>
+      {tabs.map((t) => (
+        <button
+          key={t.id}
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-selected={t.id === active}
+          aria-controls={`panel-${t.id}`}
+          tabIndex={t.id === active ? 0 : -1}
+          className={`${p.tab} ${t.add ? p.tabAdd : ""}`}
+          onClick={() => onSelect(t.id)}
+        >
+          <span className={p.tabLabel}>{t.add ? "+ " : ""}{t.label}</span>
+          {t.count != null && <span className={p.tabCount}>{t.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SetSheet({ set, onStart, onDelete, panelOf }) {
   const sections = useMemo(
     () =>
       [...new Set(set.questions.map((q) => q.section))].map((name, k) => ({
@@ -106,7 +172,7 @@ function SetSheet({ set, onStart, onDelete }) {
   );
   const examSize = Math.min(65, set.questions.length);
   return (
-    <section className={`${s.sheet} ${p.setSheet}`} aria-label={set.title}>
+    <section className={`${s.sheet} ${p.setSheet}`} aria-label={set.title} role="tabpanel" id={`panel-${panelOf}`} aria-labelledby={`tab-${panelOf}`}>
       <Staple className={s.staple} />
       <h2 className={p.setTitle}>{set.title}</h2>
       <p className={p.meta}>
@@ -303,16 +369,16 @@ function Importer({ onImport }) {
       const set = parseSetText(raw);
       onImport(set);
       setText("");
-      setMsg({ ok: true, text: `Added "${set.title}" with ${set.questions.length} questions. It's above, ready to practise.` });
+      setMsg({ ok: true, text: `Added "${set.title}" with ${set.questions.length} questions.` });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof SyntaxError ? `That isn't valid JSON: ${e.message}` : e.message });
     }
   };
 
   return (
-    <section className={`${s.sheet} ${p.setSheet}`} id="own" aria-labelledby="own-h">
+    <section className={`${s.sheet} ${p.setSheet}`} id={`panel-${OWN}`} role="tabpanel" aria-labelledby={`tab-${OWN}`}>
       <Staple className={s.staple} />
-      <h2 className={p.setTitle} id="own-h">Add your own question set</h2>
+      <h2 className={p.setTitle}>Add your own question set</h2>
       <ol className={p.steps}>
         <li>Copy the prompt below.</li>
         <li>Open any AI chat (Claude, ChatGPT, Gemini…), attach your syllabus or question paper PDF, and paste the prompt.</li>

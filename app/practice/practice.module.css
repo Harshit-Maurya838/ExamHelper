@@ -59,3 +59,18 @@ main.main { max-width: 860px; margin: 0 auto; padding: 28px 24px 72px; }
   .actions > * { flex: 1 1 auto; text-align: center; }
   .scoreRow { gap: 16px; }
 }
+
+/* Set tabs: index tabs on top of the sheet. The open tab is highlighted and joins the sheet below. */
+.tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 -2px; padding: 4px 2px 0; scrollbar-width: thin; }
+.tab {
+  all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: baseline; gap: 8px; max-width: 260px;
+  padding: 10px 16px 9px; cursor: pointer; font: 700 16px/1.2 var(--f-print), serif; color: var(--toner-soft);
+  background: var(--sheet); border: 2px solid rgba(28, 27, 25, 0.35); border-bottom: 0; border-radius: 6px 8px 0 0;
+}
+.tab:hover { color: var(--toner); border-color: var(--toner); }
+.tab:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; }
+.tab[aria-selected="true"] { color: var(--toner); background: var(--hl); border-color: var(--toner); }
+.tabLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabCount { font-family: var(--f-display), sans-serif; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tabAdd { color: var(--blue); border-style: dashed; }
+.tabAdd[aria-selected="true"] { color: var(--toner); border-style: solid; }

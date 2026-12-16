@@ -1,0 +1,3 @@
+/* Base only. The look lives in app/notes.module.css (shared) and each route's module. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }

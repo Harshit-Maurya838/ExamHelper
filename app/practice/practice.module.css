@@ -1,0 +1,61 @@
+/* Practice app: the Xerox-shop notes world on a working screen. Sheets sit straight here; tilt is for the landing page. */
+main.main { max-width: 860px; margin: 0 auto; padding: 28px 24px 72px; }
+.h1 { font-family: var(--f-display), sans-serif; font-weight: 900; font-stretch: 112%; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.03em; margin: 12px 0 10px; }
+.intro { margin: 0 0 32px; color: var(--toner-soft); }
+
+.setSheet, .quizSheet { margin: 0 0 40px; }
+.setTitle { font-family: var(--f-display), sans-serif; font-weight: 900; font-stretch: 108%; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 8px; text-wrap: balance; }
+.meta { margin: 0 0 20px; font-size: 15px; color: var(--toner-soft); font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin: 0 0 8px; }
+
+/* Secondary button: printed toner outline, same hand-cut corners as the highlighter button. */
+.btn {
+  font: 700 17px/1.2 var(--f-print), serif; color: var(--toner); text-shadow: none;
+  padding: 11px 18px; background: var(--sheet); border: 2px solid var(--toner); border-radius: 3px 5px 3px 6px; cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: #efeee6; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .quiet:focus-visible, .tocBtn:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 3px; }
+.quiet { all: unset; cursor: pointer; font-size: 16px; color: var(--toner-soft); text-decoration: underline; text-underline-offset: 4px; }
+.quiet:hover { color: var(--toner); }
+
+.tocHead { font-family: var(--f-display), sans-serif; font-weight: 800; font-stretch: 108%; font-size: 17px; letter-spacing: -0.01em; margin: 26px 0 6px; }
+.tocBtn { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 3px 0; cursor: pointer; }
+.tocTitle { padding: 0 2px; border-radius: 2px; transition: background-color 0.15s; }
+.tocBtn:hover .tocTitle { background: var(--hl); }
+.sheetFoot { margin: 22px 0 0; padding-top: 10px; border-top: 1px dashed rgba(28, 27, 25, 0.35); font-size: 15px; color: var(--toner-soft); }
+
+/* Quiz sheet */
+.runHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding: 0 0 6px; font-size: 14px; color: var(--toner-soft); }
+.progress { position: relative; height: 10px; margin: 0 0 10px; border-bottom: 1.5px solid var(--toner); }
+.progress span { position: absolute; left: 0; bottom: 1px; height: 8px; background: var(--hl); border-radius: 1px 4px 2px 3px; transition: width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.wrongCount { margin: 0; text-align: right; font-family: var(--f-pen), cursive; font-weight: 700; font-size: 17px; color: var(--red); text-shadow: none; }
+.question { margin-top: 18px; font-size: clamp(19px, 2.2vw, 22px); }
+.hint { margin: -6px 0 14px; font-size: 15px; color: var(--toner-soft); font-style: italic; }
+@media (hover: none) { .keys { display: none; } }
+.quizFoot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(28, 27, 25, 0.35); }
+.quizFoot button:disabled { opacity: 0.45; cursor: not-allowed; transform: rotate(-1deg); box-shadow: none; }
+
+/* Score: the teacher writes it in red pen and rings it. */
+.scoreRow { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin: 18px 0 26px; }
+.score { position: relative; margin: 0; padding: 14px 34px; font-family: var(--f-pen), cursive; font-weight: 700; font-size: clamp(48px, 9vw, 72px); line-height: 1; color: var(--red); text-shadow: none; transform: rotate(-4deg); font-variant-numeric: tabular-nums; }
+.score svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; overflow: visible; }
+.scoreNote { margin: 0; font-size: 20px; max-width: 26ch; }
+
+/* Importer */
+.steps { margin: 4px 0 8px; padding-left: 22px; display: grid; gap: 6px; }
+.promptHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 8px; }
+.promptHead .tocHead { margin: 0; }
+.prompt { margin: 0; max-height: 220px; overflow: auto; white-space: pre-wrap; padding: 14px; font: 13px/1.5 ui-monospace, "Courier New", monospace; text-shadow: none; background: #fff; border: 1.5px solid var(--toner); border-radius: 2px; }
+.file { display: block; margin: 8px 0; font: 15px var(--f-print), serif; color: var(--toner-soft); }
+.file::file-selector-button { font: 700 16px var(--f-print), serif; padding: 9px 16px; margin-right: 12px; color: var(--toner); background: var(--sheet); border: 2px solid var(--toner); border-radius: 3px 5px 3px 6px; cursor: pointer; }
+.paste { display: block; width: 100%; box-sizing: border-box; margin: 8px 0 16px; padding: 10px; font: 13px/1.5 ui-monospace, "Courier New", monospace; color: var(--toner); background: #fff; border: 1.5px solid var(--toner); border-radius: 2px; resize: vertical; }
+.paste:focus-visible, .prompt:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  main.main { padding: 16px 12px 56px; }
+  .setTitle { margin-top: 12px; }
+  .actions > * { flex: 1 1 auto; text-align: center; }
+  .scoreRow { gap: 16px; }
+}

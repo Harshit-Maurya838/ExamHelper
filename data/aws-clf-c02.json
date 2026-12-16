@@ -1,0 +1,2307 @@
+{
+ "title": "AWS Cloud Practitioner (CLF-C02) - Sessions 1-11",
+ "questions": [
+  {
+   "id": 1,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "Which of the following BEST describes cloud computing?",
+   "options": [
+    "Running applications only on employees' local computers",
+    "Buying servers up front and hosting them in a company data center",
+    "On-demand delivery of IT resources over the internet with pay-as-you-go pricing",
+    "Renting physical hardware on a fixed multi-year contract only"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "The AWS definition has three parts: on-demand, over the internet, pay-as-you-go."
+  },
+  {
+   "id": 2,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "A company no longer wants to make large investments in data centers before knowing how they will be used. Which advantage of cloud computing addresses this?",
+   "options": [
+    "Go global in minutes",
+    "Benefit from massive economies of scale",
+    "Increase speed and agility",
+    "Trade fixed expense for variable expense"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "You pay only for what you consume instead of paying up front for hardware."
+  },
+  {
+   "id": 3,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "AWS can offer lower pay-as-you-go prices because usage from hundreds of thousands of customers is combined. Which advantage is this?",
+   "options": [
+    "Stop guessing capacity",
+    "Benefit from massive economies of scale",
+    "Go global in minutes",
+    "Trade fixed expense for variable expense"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Aggregated customer usage lowers AWS's unit costs, which lowers prices."
+  },
+  {
+   "id": 4,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "An online retailer cannot predict holiday traffic and wants to avoid both idle servers and capacity shortages. Which cloud benefit applies?",
+   "options": [
+    "Hardware ownership",
+    "Capital expense planning",
+    "Stop guessing capacity",
+    "Data sovereignty"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Capacity can be scaled up or down as demand changes."
+  },
+  {
+   "id": 5,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "A startup wants to deploy its application to users on several continents quickly and at minimal cost. Which benefit does this describe?",
+   "options": [
+    "Vertical scaling",
+    "Go global in minutes",
+    "Resource tagging",
+    "Measured service"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "AWS Regions around the world can be used in a few clicks."
+  },
+  {
+   "id": 6,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "Developers can now get new servers in minutes instead of waiting weeks. Which advantage is this?",
+   "options": [
+    "Trade fixed expense for variable expense",
+    "Compliance inheritance",
+    "Increase speed and agility",
+    "Benefit from massive economies of scale"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Fast provisioning reduces the time needed to experiment and deliver."
+  },
+  {
+   "id": 7,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "A user launches a virtual server without contacting anyone at the provider. Which essential characteristic is shown?",
+   "options": [
+    "Resource pooling",
+    "Measured service",
+    "Broad network access",
+    "On-demand self-service"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "The user provisions resources automatically, without human interaction with the provider."
+  },
+  {
+   "id": 8,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "A provider serves many customers from the same physical hardware using a multi-tenant model. Which characteristic is this?",
+   "options": [
+    "On-demand self-service",
+    "Resource pooling",
+    "Measured service",
+    "Rapid elasticity"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Pooled resources are dynamically assigned among multiple tenants."
+  },
+  {
+   "id": 9,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "Services can be used from phones, laptops and tablets over standard networks. Which characteristic is this?",
+   "options": [
+    "Resource pooling",
+    "Rapid elasticity",
+    "Broad network access",
+    "Measured service"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Capabilities are reachable over the network from many kinds of client."
+  },
+  {
+   "id": 10,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "An application automatically adds servers during peak hours and removes them afterwards. Which characteristic is this?",
+   "options": [
+    "Broad network access",
+    "High durability",
+    "Resource pooling",
+    "Rapid elasticity"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Elasticity means scaling out and in to match demand."
+  },
+  {
+   "id": 11,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "The monthly bill shows exactly how many compute hours and gigabytes were used. Which characteristic makes this possible?",
+   "options": [
+    "Broad network access",
+    "Measured service",
+    "Rapid elasticity",
+    "On-demand self-service"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Usage is metered, monitored and reported."
+  },
+  {
+   "id": 12,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "Which are advantages of cloud computing? (Choose TWO.)",
+   "options": [
+    "Large up-front hardware purchases are required",
+    "Trade fixed expense for variable expense",
+    "Customers physically control the provider's hardware",
+    "Stop spending money running and maintaining data centers",
+    "Capacity must be forecast years in advance"
+   ],
+   "answer": [
+    "B",
+    "D"
+   ],
+   "explanation": "Both are among the six advantages published by AWS."
+  },
+  {
+   "id": 13,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "What is the difference between elasticity and vertical scaling?",
+   "options": [
+    "Vertical scaling adds more servers; elasticity upgrades one server's CPU",
+    "They are identical terms",
+    "Elasticity adjusts resources to match demand; vertical scaling makes one resource larger or smaller",
+    "Elasticity applies only to storage; vertical scaling applies only to networks"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Adding more servers is horizontal scaling; resizing one server is vertical scaling."
+  },
+  {
+   "id": 14,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "Which cost is a company MOST likely to reduce or eliminate after moving fully to AWS?",
+   "options": [
+    "Application software development",
+    "Business data classification",
+    "Physical server hardware and data center power",
+    "End-user training"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "AWS owns and operates the physical infrastructure."
+  },
+  {
+   "id": 15,
+   "section": "Session 1: Cloud Computing Foundations",
+   "question": "How many questions does the CLF-C02 exam contain and how long is it?",
+   "options": [
+    "50 questions in 60 minutes",
+    "100 questions in 120 minutes",
+    "75 questions in 130 minutes",
+    "65 questions in 90 minutes"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "The passing scaled score is 700 on a scale of 100 to 1000."
+  },
+  {
+   "id": 16,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Which are ways to access and manage AWS services? (Choose TWO.)",
+   "options": [
+    "Amazon Macie",
+    "AWS Shield",
+    "AWS Artifact",
+    "AWS Command Line Interface (AWS CLI)",
+    "AWS Software Development Kits (SDKs)"
+   ],
+   "answer": [
+    "D",
+    "E"
+   ],
+   "explanation": "The three main access methods are the Management Console, the CLI and SDKs."
+  },
+  {
+   "id": 17,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "A developer wants to call AWS services from inside a Python application. What should the developer use?",
+   "options": [
+    "AWS Health Dashboard",
+    "AWS Management Console",
+    "AWS Pricing Calculator",
+    "AWS SDK"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "SDKs provide language-specific APIs; for Python it is Boto3."
+  },
+  {
+   "id": 18,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "A new user wants a web-based graphical interface to manage AWS resources. Which should they use?",
+   "options": [
+    "AWS CloudFormation template",
+    "AWS CLI",
+    "AWS Management Console",
+    "AWS SDK"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "The console is the browser-based graphical interface."
+  },
+  {
+   "id": 19,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "An administrator needs to run AWS CLI commands from a browser without installing anything locally. Which service helps?",
+   "options": [
+    "AWS CloudShell",
+    "AWS Direct Connect",
+    "Amazon WorkSpaces",
+    "AWS CodeBuild"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "CloudShell is a pre-authenticated browser shell with the CLI installed."
+  },
+  {
+   "id": 20,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "A company wants to script repetitive tasks, such as starting instances every morning, from a terminal. Which is MOST suitable?",
+   "options": [
+    "AWS Marketplace",
+    "AWS CLI",
+    "AWS Artifact",
+    "AWS Management Console"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "The CLI supports scripting and automation."
+  },
+  {
+   "id": 21,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "A user cannot find an EC2 instance they launched yesterday in the console. What should they check FIRST?",
+   "options": [
+    "The AWS Support plan",
+    "The Region selected in the Region selector",
+    "The browser language",
+    "The billing currency"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Most resources are Regional and only appear when that Region is selected."
+  },
+  {
+   "id": 22,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Under the shared responsibility model, which is AWS responsible for?",
+   "options": [
+    "Physical security of data centers",
+    "Managing IAM user permissions",
+    "Encrypting customer application data",
+    "Configuring security groups"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "AWS handles security OF the cloud: facilities, hardware and the infrastructure layer."
+  },
+  {
+   "id": 23,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Which is the customer's responsibility when using Amazon EC2?",
+   "options": [
+    "Patching the hypervisor",
+    "Patching the guest operating system",
+    "Securing the physical network cabling",
+    "Replacing failed disk drives"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "EC2 is IaaS, so the guest OS and everything above it belong to the customer."
+  },
+  {
+   "id": 24,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Which is AWS's responsibility for Amazon RDS but the customer's responsibility for a database installed on EC2?",
+   "options": [
+    "Choosing the AWS Region",
+    "Granting database users access",
+    "Deciding which data to store",
+    "Patching the database engine and operating system"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "RDS is managed, so AWS patches the OS and database software."
+  },
+  {
+   "id": 25,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Which controls are shared between AWS and the customer? (Choose TWO.)",
+   "options": [
+    "Patch management",
+    "Encrypting customer data before upload",
+    "Disposal of storage hardware",
+    "Awareness and training",
+    "Physical and environmental controls"
+   ],
+   "answer": [
+    "A",
+    "D"
+   ],
+   "explanation": "Each side patches and trains for its own layer. Configuration management is also shared."
+  },
+  {
+   "id": 26,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Who is responsible for the content a customer stores in Amazon S3?",
+   "options": [
+    "The customer",
+    "AWS",
+    "The internet service provider",
+    "AWS Partner Network"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Customers always own and are responsible for their data and its access settings."
+  },
+  {
+   "id": 27,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "For AWS Lambda, which is the customer responsible for?",
+   "options": [
+    "Patching the servers that run the function",
+    "Physical host replacement",
+    "The security of the function code and its IAM permissions",
+    "Maintaining the language runtime hardware"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "With serverless, AWS manages servers; the customer secures code, data and permissions."
+  },
+  {
+   "id": 28,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Which describes \"security IN the cloud\"?",
+   "options": [
+    "AWS guarding its edge locations",
+    "AWS protecting its global infrastructure",
+    "AWS decommissioning storage devices",
+    "The customer's configuration of resources, data and access"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "\"In\" the cloud is the customer side; \"of\" the cloud is the AWS side."
+  },
+  {
+   "id": 29,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "What is required for programmatic access to AWS using long-term IAM user credentials?",
+   "options": [
+    "An EC2 key pair",
+    "An access key ID and secret access key",
+    "A root user email address",
+    "A console password only"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Access keys sign CLI and SDK requests. EC2 key pairs are for logging in to instances."
+  },
+  {
+   "id": 30,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "What is Amazon Web Services (AWS)?",
+   "options": [
+    "A single online shopping website",
+    "A cloud platform offering on-demand services such as compute, storage and databases",
+    "A desktop operating system",
+    "An internet service provider for homes"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "AWS is Amazon's cloud computing platform."
+  },
+  {
+   "id": 31,
+   "section": "Session 2: Accessing AWS and the Shared Responsibility Model",
+   "question": "Where can a user find recently visited services and account widgets after signing in?",
+   "options": [
+    "Console Home",
+    "AWS Artifact",
+    "An EC2 key pair",
+    "A security group"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Console Home is the landing page of the Management Console."
+  },
+  {
+   "id": 32,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which AWS framework gives guidance for planning an organization's move to the cloud?",
+   "options": [
+    "AWS Cloud Adoption Framework (AWS CAF)",
+    "AWS Pricing Calculator",
+    "Amazon Inspector",
+    "AWS Trusted Advisor"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "AWS CAF organizes guidance into six perspectives."
+  },
+  {
+   "id": 33,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which are AWS CAF perspectives? (Choose TWO.)",
+   "options": [
+    "Governance",
+    "Platform",
+    "Performance efficiency",
+    "Reliability",
+    "Sustainability"
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "explanation": "The six are Business, People, Governance, Platform, Security and Operations. The wrong options are Well-Architected pillars."
+  },
+  {
+   "id": 34,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which CAF perspective helps ensure that cloud investments produce business outcomes?",
+   "options": [
+    "Security",
+    "Business",
+    "Platform",
+    "Operations"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "The Business perspective links cloud investment to business results."
+  },
+  {
+   "id": 35,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "A company needs to plan staff training, culture change and new roles for cloud adoption. Which CAF perspective applies?",
+   "options": [
+    "Operations",
+    "People",
+    "Platform",
+    "Governance"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "People covers culture, organizational structure, leadership and skills."
+  },
+  {
+   "id": 36,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which CAF perspective focuses on managing cloud initiatives while maximizing benefits and minimizing transformation risk?",
+   "options": [
+    "Platform",
+    "People",
+    "Business",
+    "Governance"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Governance includes program and portfolio management, risk and cloud financial management."
+  },
+  {
+   "id": 37,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which CAF perspective helps build a scalable hybrid cloud platform and modernize workloads?",
+   "options": [
+    "Platform",
+    "People",
+    "Business",
+    "Governance"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Platform covers architecture and engineering."
+  },
+  {
+   "id": 38,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which CAF perspective addresses confidentiality, integrity and availability of data and workloads?",
+   "options": [
+    "Operations",
+    "Security",
+    "Platform",
+    "Governance"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Security includes identity management, threat detection and data protection."
+  },
+  {
+   "id": 39,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which CAF perspective ensures cloud services are delivered at a level that meets business needs, including incident management?",
+   "options": [
+    "Security",
+    "Business",
+    "People",
+    "Operations"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Operations covers observability, incident, change and configuration management."
+  },
+  {
+   "id": 40,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "A bank must keep some sensitive systems in its own data center and run its web tier on AWS. Which deployment model is this?",
+   "options": [
+    "On-premises only",
+    "Hybrid",
+    "Software as a service",
+    "Cloud (all-in)"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Hybrid connects on-premises resources with cloud resources."
+  },
+  {
+   "id": 41,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "A startup runs every part of its application on AWS. Which deployment model is this?",
+   "options": [
+    "On-premises",
+    "Cloud",
+    "Hybrid",
+    "Private data center"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "All components run in the cloud."
+  },
+  {
+   "id": 42,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which deployment model is also known as private cloud?",
+   "options": [
+    "Multi-Region",
+    "Hybrid",
+    "Cloud",
+    "On-premises"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Resources are deployed on-premises using virtualization and management tools."
+  },
+  {
+   "id": 43,
+   "section": "Session 3: Cloud Adoption Framework and Deployment Models",
+   "question": "Which service provides a dedicated private network connection from on-premises to AWS for a hybrid architecture?",
+   "options": [
+    "AWS Direct Connect",
+    "Amazon CloudFront",
+    "AWS Artifact",
+    "Amazon Route 53"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Direct Connect does not travel over the public internet."
+  },
+  {
+   "id": 44,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "Which AWS service is the BEST example of Infrastructure as a Service?",
+   "options": [
+    "Amazon EC2",
+    "AWS Elastic Beanstalk",
+    "Amazon Connect",
+    "Amazon WorkMail"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "EC2 provides virtual servers where you control the operating system."
+  },
+  {
+   "id": 45,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "Which service is the BEST example of Platform as a Service?",
+   "options": [
+    "Amazon EBS",
+    "Amazon EC2",
+    "Amazon VPC",
+    "AWS Elastic Beanstalk"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "You upload code and Beanstalk handles provisioning and deployment."
+  },
+  {
+   "id": 46,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "A company uses a web-based email product that the vendor fully manages. Which service model is this?",
+   "options": [
+    "IaaS",
+    "SaaS",
+    "PaaS",
+    "On-premises"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "With SaaS you simply use a finished application."
+  },
+  {
+   "id": 47,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "Which model gives the customer the MOST control over IT resources?",
+   "options": [
+    "All give equal control",
+    "PaaS",
+    "SaaS",
+    "IaaS"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "IaaS gives control of OS, storage and networking settings."
+  },
+  {
+   "id": 48,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "Developers want to focus on code and not manage operating systems. Which model fits BEST?",
+   "options": [
+    "PaaS",
+    "SaaS",
+    "IaaS",
+    "Colocation"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "PaaS removes the need to manage underlying infrastructure."
+  },
+  {
+   "id": 49,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "In which model does the customer patch the guest operating system?",
+   "options": [
+    "None of the models",
+    "PaaS",
+    "IaaS",
+    "SaaS"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Only IaaS leaves the guest OS with the customer."
+  },
+  {
+   "id": 50,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "Which is an example of a SaaS offering from AWS?",
+   "options": [
+    "Amazon EC2",
+    "Amazon VPC",
+    "Amazon WorkMail",
+    "Amazon EBS"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "WorkMail is a ready-to-use managed email and calendar application. AWS has announced end of support for it, but courses still use it as an example."
+  },
+  {
+   "id": 51,
+   "section": "Session 4: Cloud Service Models: IaaS, PaaS, SaaS",
+   "question": "Which statements about service models are correct? (Choose TWO.)",
+   "options": [
+    "PaaS requires the customer to maintain physical servers",
+    "SaaS is a complete product run and managed by the provider",
+    "IaaS hides all operating system settings from the customer",
+    "IaaS provides basic building blocks such as compute, storage and networking",
+    "SaaS customers manage the application's operating system"
+   ],
+   "answer": [
+    "B",
+    "D"
+   ],
+   "explanation": "These match the AWS descriptions of the models."
+  },
+  {
+   "id": 52,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "What is an AWS Region?",
+   "options": [
+    "A single data center",
+    "A virtual network in one account",
+    "A cache location for content",
+    "A geographic area containing multiple, isolated Availability Zones"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Each Region has multiple physically separate AZs."
+  },
+  {
+   "id": 53,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "What is an Availability Zone?",
+   "options": [
+    "A group of Regions",
+    "One or more discrete data centers with redundant power, networking and connectivity",
+    "An edge cache only",
+    "A billing boundary"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "AZs in a Region are connected by low-latency links."
+  },
+  {
+   "id": 54,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "How should a company make an application highly available within one Region?",
+   "options": [
+    "Use one edge location",
+    "Run a larger instance in one Availability Zone",
+    "Deploy it across multiple Availability Zones",
+    "Take a weekly screenshot of settings"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Multi-AZ design survives the failure of one AZ."
+  },
+  {
+   "id": 55,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "A company needs disaster recovery protection against the loss of an entire geographic area. What should it do?",
+   "options": [
+    "Enable detailed monitoring",
+    "Use two subnets in one Availability Zone",
+    "Replicate to a second AWS Region",
+    "Increase the instance size"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Only a multi-Region design protects against a Region-wide event."
+  },
+  {
+   "id": 56,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which service uses edge locations to cache content close to users?",
+   "options": [
+    "Amazon RDS",
+    "Amazon CloudFront",
+    "Amazon EBS",
+    "AWS Backup"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "CloudFront is the content delivery network (CDN)."
+  },
+  {
+   "id": 57,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which factors should be considered when choosing a Region? (Choose TWO.)",
+   "options": [
+    "The number of IAM users",
+    "The color theme of the console",
+    "Compliance and data residency requirements",
+    "The programming language of the application",
+    "Latency to end users"
+   ],
+   "answer": [
+    "C",
+    "E"
+   ],
+   "explanation": "The four usual factors are compliance, latency, price and service availability."
+  },
+  {
+   "id": 58,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Government rules require customer data to remain inside India. Which factor decides the Region choice?",
+   "options": [
+    "Data residency and compliance",
+    "Newest services",
+    "Number of edge locations",
+    "Lowest price worldwide"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Legal requirements come before cost or performance. India has Regions in Mumbai and Hyderabad."
+  },
+  {
+   "id": 59,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which infrastructure places compute and storage close to a large city for single-digit millisecond latency?",
+   "options": [
+    "AWS Local Zones",
+    "S3 Glacier",
+    "Amazon CloudWatch",
+    "AWS Organizations"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Local Zones extend a Region closer to users."
+  },
+  {
+   "id": 60,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which statement about Regions is correct?",
+   "options": [
+    "Every Region offers identical services at identical prices",
+    "A Region consists of exactly one data center",
+    "Prices and available services can differ between Regions",
+    "Data is copied to all Regions automatically"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Check pricing and service availability per Region."
+  },
+  {
+   "id": 61,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which of these is a global service rather than a Regional one?",
+   "options": [
+    "Amazon EC2",
+    "Amazon EBS",
+    "Amazon EFS",
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "IAM users and roles are not tied to a Region."
+  },
+  {
+   "id": 62,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "What is the minimum number of Availability Zones in a standard AWS Region?",
+   "options": [
+    "Five",
+    "Three",
+    "Ten",
+    "One"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "AWS Regions are designed with at least three AZs."
+  },
+  {
+   "id": 63,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which describes the AWS infrastructure's ability to keep operating when a component fails?",
+   "options": [
+    "Agility",
+    "Metering",
+    "Fault tolerance",
+    "Elasticity"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Redundancy built into the system provides fault tolerance."
+  },
+  {
+   "id": 64,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "Which service belongs to the Storage category?",
+   "options": [
+    "AWS Lambda",
+    "Amazon EFS",
+    "Amazon Route 53",
+    "Amazon RDS"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "RDS is Database, Lambda is Compute, Route 53 is Networking."
+  },
+  {
+   "id": 65,
+   "section": "Session 5: AWS Global Infrastructure",
+   "question": "In which year did AWS launch Amazon S3 and Amazon EC2?",
+   "options": [
+    "2006",
+    "2016",
+    "1998",
+    "2012"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "S3 launched in March 2006 and EC2 (beta) in August 2006."
+  },
+  {
+   "id": 66,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "What does an Amazon Machine Image (AMI) provide?",
+   "options": [
+    "A private network connection",
+    "A billing report",
+    "A template containing the operating system and software used to launch an instance",
+    "A firewall for an instance"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Many identical instances can be launched from one AMI."
+  },
+  {
+   "id": 67,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "Which acts as a virtual firewall for an EC2 instance?",
+   "options": [
+    "Security group",
+    "Key pair",
+    "AMI",
+    "Elastic IP address"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Security groups control inbound and outbound traffic."
+  },
+  {
+   "id": 68,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "Which statement about security groups is correct?",
+   "options": [
+    "They apply only to whole Regions",
+    "They are stateful, so return traffic is automatically allowed",
+    "They support explicit deny rules",
+    "They are stateless and need explicit return rules"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Security groups contain allow rules only and are stateful."
+  },
+  {
+   "id": 69,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "A web server runs on EC2 but users cannot reach it over HTTPS. What should be checked in the security group?",
+   "options": [
+    "An outbound rule allowing TCP port 3389",
+    "The instance's key pair name",
+    "An inbound rule allowing TCP port 22",
+    "An inbound rule allowing TCP port 443"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "HTTPS uses 443; SSH uses 22; RDP uses 3389."
+  },
+  {
+   "id": 70,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "What is a key pair used for in Amazon EC2?",
+   "options": [
+    "To encrypt the monthly bill",
+    "To choose the instance type",
+    "To increase network speed",
+    "To securely prove identity when connecting to an instance"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "AWS keeps the public key; you keep the private key."
+  },
+  {
+   "id": 71,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "A user wants to install a web server automatically when an instance first boots. Which feature should be used?",
+   "options": [
+    "Elastic IP",
+    "User data",
+    "Placement group",
+    "Instance metadata tags"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "A user data script runs at first launch by default."
+  },
+  {
+   "id": 72,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "Which lets a user open a browser-based SSH session to a Linux instance?",
+   "options": [
+    "AWS Snowball",
+    "Amazon Inspector",
+    "AWS Artifact",
+    "EC2 Instance Connect"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "It pushes a temporary public key to the instance."
+  },
+  {
+   "id": 73,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "What does the instance type determine?",
+   "options": [
+    "The AWS account owner",
+    "The S3 storage class",
+    "The Region's compliance status",
+    "The CPU, memory, storage and network capacity of the instance"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Types are grouped into families for different workloads."
+  },
+  {
+   "id": 74,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "What happens when an EBS-backed instance is stopped and started again?",
+   "options": [
+    "The instance is permanently removed",
+    "Instance store data is guaranteed to persist",
+    "EBS data persists, but the automatically assigned public IPv4 address usually changes",
+    "All EBS volumes are deleted"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Use an Elastic IP if a fixed public address is required."
+  },
+  {
+   "id": 75,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "What happens by default to the root EBS volume when an instance is terminated?",
+   "options": [
+    "It is moved to Glacier",
+    "It is converted to an S3 bucket",
+    "It is attached to another instance",
+    "It is deleted"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Delete on Termination is enabled for root volumes by default."
+  },
+  {
+   "id": 76,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "Data on which storage is lost when an instance is stopped?",
+   "options": [
+    "Amazon S3",
+    "Amazon EBS",
+    "Amazon EFS",
+    "Instance store"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Instance store is temporary block storage on the host."
+  },
+  {
+   "id": 77,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "Which gives a static public IPv4 address that can be remapped to another instance?",
+   "options": [
+    "Security group",
+    "Elastic IP address",
+    "Key pair",
+    "AMI"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "An Elastic IP stays with your account until released."
+  },
+  {
+   "id": 78,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "Which service category does Amazon EC2 belong to?",
+   "options": [
+    "Compute",
+    "Networking and content delivery",
+    "Storage",
+    "Database"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Other compute services include Lambda, Elastic Beanstalk, ECS and EKS."
+  },
+  {
+   "id": 79,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "A Windows user wants to connect to a Linux instance over SSH with a third-party client. Which tool is commonly used?",
+   "options": [
+    "PuTTY",
+    "AWS DataSync",
+    "Amazon Macie",
+    "AWS Artifact"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "PuTTY is an SSH client; it uses the private key of the key pair."
+  },
+  {
+   "id": 80,
+   "section": "Session 6: Amazon EC2: Launching Instances",
+   "question": "In which instance state are you NOT billed for instance usage?",
+   "options": [
+    "Rebooting",
+    "Stopped",
+    "Running but idle",
+    "Running"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Attached EBS volumes are still charged while the instance is stopped."
+  },
+  {
+   "id": 81,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which instance family suits a large in-memory database?",
+   "options": [
+    "Accelerated computing",
+    "Memory optimized",
+    "Storage optimized",
+    "Compute optimized"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Memory optimized types offer more RAM per vCPU."
+  },
+  {
+   "id": 82,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which instance family suits batch processing and high-performance web servers that are CPU bound?",
+   "options": [
+    "Compute optimized",
+    "Storage optimized",
+    "Memory optimized",
+    "Accelerated computing"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "These provide a high ratio of CPU to memory."
+  },
+  {
+   "id": 83,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which family is BEST for machine learning training that needs GPUs?",
+   "options": [
+    "Memory optimized",
+    "General purpose",
+    "Storage optimized",
+    "Accelerated computing"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Accelerated types use hardware such as GPUs."
+  },
+  {
+   "id": 84,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which family suits workloads needing very high sequential read and write access to large local datasets?",
+   "options": [
+    "Storage optimized",
+    "Compute optimized",
+    "General purpose",
+    "Accelerated computing"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "They deliver high local disk throughput and IOPS."
+  },
+  {
+   "id": 85,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "A small application needs a balance of compute, memory and networking. Which family fits?",
+   "options": [
+    "General purpose",
+    "Accelerated computing",
+    "Memory optimized",
+    "Storage optimized"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Examples include T and M families."
+  },
+  {
+   "id": 86,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "A company has a short-term, unpredictable workload that cannot be interrupted. Which purchase option is BEST?",
+   "options": [
+    "On-Demand Instances",
+    "3-year Reserved Instances",
+    "Spot Instances",
+    "Dedicated Hosts"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "No commitment and no interruption."
+  },
+  {
+   "id": 87,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "A fault-tolerant image processing job can be stopped and restarted at any time. Which option is MOST cost-effective?",
+   "options": [
+    "Reserved Instances",
+    "Dedicated Hosts",
+    "Spot Instances",
+    "On-Demand Instances"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Spot offers up to 90% off On-Demand but can be interrupted."
+  },
+  {
+   "id": 88,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "A database will run continuously for the next three years. Which option reduces cost the MOST without risk of interruption?",
+   "options": [
+    "Dedicated Instances paid hourly",
+    "Spot Instances",
+    "A 3-year Reserved Instance or Savings Plan",
+    "On-Demand Instances"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Commitment earns discounts of up to 72%."
+  },
+  {
+   "id": 89,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "A company must use existing per-socket software licenses and needs visibility of physical cores. Which option is required?",
+   "options": [
+    "On-Demand Instances",
+    "Compute Savings Plans",
+    "Dedicated Hosts",
+    "Spot Instances"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Dedicated Hosts give a whole physical server for bring-your-own-license."
+  },
+  {
+   "id": 90,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "A company wants a discount that applies across EC2, AWS Fargate and AWS Lambda. Which should it buy?",
+   "options": [
+    "Compute Savings Plans",
+    "EC2 Instance Savings Plans",
+    "Spot Instances",
+    "Standard Reserved Instances"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Compute Savings Plans are the most flexible; you commit to an hourly spend."
+  },
+  {
+   "id": 91,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "How much notice does AWS normally give before interrupting a Spot Instance?",
+   "options": [
+    "One day",
+    "Two hours",
+    "No instance is ever interrupted",
+    "Two minutes"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Applications should handle the two-minute interruption notice."
+  },
+  {
+   "id": 92,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which actions help optimize EC2 costs? (Choose TWO.)",
+   "options": [
+    "Right-size over-provisioned instances",
+    "Stop non-production instances when not in use",
+    "Use On-Demand for all steady-state workloads",
+    "Run the largest instance type for every workload",
+    "Keep unused Elastic IPs and volumes"
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "explanation": "Matching capacity to need and removing idle resources lowers cost."
+  },
+  {
+   "id": 93,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which Reserved Instance payment option usually gives the largest discount?",
+   "options": [
+    "Monthly On-Demand",
+    "All Upfront",
+    "Partial Upfront",
+    "No Upfront"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Paying more up front earns a bigger discount."
+  },
+  {
+   "id": 94,
+   "section": "Session 7: Instance Families and Purchase Options",
+   "question": "Which Reserved Instance type allows changing the instance family during the term?",
+   "options": [
+    "Convertible Reserved Instance",
+    "Standard Reserved Instance",
+    "Spot Reserved Instance",
+    "Dedicated Reserved Instance"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Convertible RIs trade a smaller discount for flexibility."
+  },
+  {
+   "id": 95,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "A developer wants to deploy a web application by uploading code, without manually configuring servers and load balancers. Which service should be used?",
+   "options": [
+    "Amazon VPC",
+    "Amazon EBS",
+    "AWS Elastic Beanstalk",
+    "AWS Artifact"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Beanstalk handles provisioning, load balancing, scaling and health monitoring."
+  },
+  {
+   "id": 96,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "How is AWS Elastic Beanstalk priced?",
+   "options": [
+    "A charge per line of code",
+    "No extra charge; you pay for the underlying AWS resources",
+    "A fixed monthly license fee",
+    "A charge per developer"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "You pay for EC2, load balancers and other resources it creates."
+  },
+  {
+   "id": 97,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "Which Elastic Beanstalk environment tier processes background jobs from a queue?",
+   "options": [
+    "Edge environment",
+    "Worker environment",
+    "Database environment",
+    "Web server environment"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Worker tiers pull messages from an Amazon SQS queue."
+  },
+  {
+   "id": 98,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "Which Elastic Beanstalk tier serves HTTP requests from users?",
+   "options": [
+    "Web server environment",
+    "Archive environment",
+    "Backup environment",
+    "Worker environment"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "The web server tier handles web requests."
+  },
+  {
+   "id": 99,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "In Elastic Beanstalk, what is an environment?",
+   "options": [
+    "An IAM user group",
+    "A source code editor",
+    "A storage class",
+    "A collection of AWS resources running one application version"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "An application can have several environments, such as test and production."
+  },
+  {
+   "id": 100,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "With Elastic Beanstalk, which statement is correct?",
+   "options": [
+    "It supports only one programming language",
+    "You keep full control of the underlying AWS resources",
+    "It can host only static files",
+    "You cannot see the EC2 instances it creates"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "It supports Java, .NET, PHP, Node.js, Python, Ruby, Go, Docker and can be configured."
+  },
+  {
+   "id": 101,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "What does \"serverless\" mean?",
+   "options": [
+    "No servers exist anywhere",
+    "Applications run only on user devices",
+    "You run applications without provisioning or managing servers",
+    "You manage the operating system yourself"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Servers exist, but AWS manages them."
+  },
+  {
+   "id": 102,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "Which are serverless compute options? (Choose TWO.)",
+   "options": [
+    "AWS Fargate",
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon EBS",
+    "EC2 Dedicated Hosts"
+   ],
+   "answer": [
+    "A",
+    "C"
+   ],
+   "explanation": "Lambda runs functions; Fargate runs containers without managing servers."
+  },
+  {
+   "id": 103,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "In Elastic Beanstalk, what is a platform?",
+   "options": [
+    "The combination of operating system, language runtime and servers that runs the application",
+    "A type of S3 bucket",
+    "A physical Availability Zone",
+    "The billing plan for the account"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Examples include the Python, Java, Node.js and Docker platforms."
+  },
+  {
+   "id": 104,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "A company wants to run code only when a file is uploaded, paying nothing while idle. Which service fits BEST?",
+   "options": [
+    "AWS Lambda",
+    "EC2 Reserved Instances",
+    "Amazon EC2 On-Demand",
+    "Amazon EBS"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Lambda is event-driven and charges for requests and duration."
+  },
+  {
+   "id": 105,
+   "section": "Session 8: Elastic Beanstalk and Serverless Introduction",
+   "question": "What is the maximum run time of a single standard AWS Lambda function invocation?",
+   "options": [
+    "15 minutes",
+    "1 hour",
+    "24 hours",
+    "1 minute"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Longer jobs need another approach, such as containers or EC2."
+  },
+  {
+   "id": 106,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which service provides persistent block storage for EC2 instances?",
+   "options": [
+    "AWS Storage Gateway Tape",
+    "Amazon S3",
+    "Amazon CloudFront",
+    "Amazon EBS"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "EBS volumes behave like virtual hard drives."
+  },
+  {
+   "id": 107,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Within what scope is an EBS volume replicated and usable?",
+   "options": [
+    "Any account worldwide",
+    "All edge locations",
+    "All Regions",
+    "A single Availability Zone"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "To move it to another AZ, take a snapshot and create a new volume."
+  },
+  {
+   "id": 108,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "How can an EBS volume's data be moved to another Region?",
+   "options": [
+    "Detach the volume and attach it there",
+    "Create a snapshot and copy the snapshot to that Region",
+    "Change the instance type",
+    "Edit the security group"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Snapshots can be copied across Regions."
+  },
+  {
+   "id": 109,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which statement about EBS snapshots is correct?",
+   "options": [
+    "They are incremental backups stored in Amazon S3",
+    "They are stored on the instance store",
+    "They always copy the whole volume every time",
+    "They disappear when the instance stops"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Only changed blocks are saved after the first snapshot."
+  },
+  {
+   "id": 110,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which volume type is the general purpose SSD suitable for boot volumes and most workloads?",
+   "options": [
+    "st1",
+    "sc1",
+    "Tape",
+    "gp3"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "gp3 lets you set IOPS and throughput independently of size."
+  },
+  {
+   "id": 111,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "A mission-critical database needs the highest and most consistent IOPS. Which volume type fits?",
+   "options": [
+    "sc1",
+    "st1",
+    "gp2",
+    "io2 Block Express"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Provisioned IOPS SSD is built for critical databases."
+  },
+  {
+   "id": 112,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which volume type suits frequently accessed, throughput-heavy workloads such as big data and log processing at low cost?",
+   "options": [
+    "io2",
+    "gp3",
+    "st1 (Throughput Optimized HDD)",
+    "sc1"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "st1 is optimized for large sequential reads and writes."
+  },
+  {
+   "id": 113,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which is the lowest-cost EBS volume type for infrequently accessed data?",
+   "options": [
+    "st1",
+    "gp3",
+    "sc1 (Cold HDD)",
+    "io2"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "sc1 trades performance for price."
+  },
+  {
+   "id": 114,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which volume types CANNOT be used as boot volumes? (Choose TWO.)",
+   "options": [
+    "io2",
+    "sc1",
+    "st1",
+    "gp2",
+    "gp3"
+   ],
+   "answer": [
+    "B",
+    "C"
+   ],
+   "explanation": "HDD volumes cannot boot an instance."
+  },
+  {
+   "id": 115,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "How can an existing unencrypted EBS volume be encrypted?",
+   "options": [
+    "Reboot the instance",
+    "Select \"encrypt\" on the running volume's security group",
+    "Snapshot it, copy the snapshot with encryption, and create a new volume",
+    "Change its volume type to sc1"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Encryption cannot be switched on directly for an existing volume."
+  },
+  {
+   "id": 116,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "Which service manages encryption keys for EBS encryption?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Route 53",
+    "AWS WAF",
+    "AWS KMS"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "EBS encryption uses KMS keys."
+  },
+  {
+   "id": 117,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "A company wants one place to automate and manage backups of EBS, RDS, DynamoDB and EFS. Which service should it use?",
+   "options": [
+    "Amazon Athena",
+    "AWS Config",
+    "AWS Backup",
+    "AWS DataSync"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "AWS Backup centralizes backup across services."
+  },
+  {
+   "id": 118,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "In AWS Backup, what defines how often backups run and how long they are kept?",
+   "options": [
+    "Backup vault",
+    "Launch template",
+    "Security group",
+    "Backup plan"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "The plan holds schedule and retention rules."
+  },
+  {
+   "id": 119,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "In AWS Backup, where are recovery points stored and organized?",
+   "options": [
+    "Backup plan",
+    "Hosted zone",
+    "Backup vault",
+    "AMI"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Vaults hold recovery points and can be locked and encrypted."
+  },
+  {
+   "id": 120,
+   "section": "Session 9: Amazon EBS and AWS Backup",
+   "question": "A user wants to launch new instances from a backed-up root volume. What can be created from the EBS snapshot?",
+   "options": [
+    "A key pair",
+    "A bucket policy",
+    "A security group",
+    "An Amazon Machine Image (AMI)"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "An AMI registered from a root volume snapshot can launch new instances."
+  },
+  {
+   "id": 121,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "What type of storage is Amazon S3?",
+   "options": [
+    "Object storage",
+    "File storage using NFS",
+    "Block storage",
+    "Instance storage"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "S3 stores objects in buckets."
+  },
+  {
+   "id": 122,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "What is the designed durability of S3 Standard?",
+   "options": [
+    "95%",
+    "99.99%",
+    "99.9%",
+    "99.999999999% (11 nines)"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Durability (not losing data) is different from availability (being able to reach it)."
+  },
+  {
+   "id": 123,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "A company wants to protect S3 objects against accidental deletion or overwrite. Which feature should be enabled?",
+   "options": [
+    "Transfer Acceleration",
+    "Static website hosting",
+    "Requester Pays",
+    "Versioning"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Previous versions can be restored."
+  },
+  {
+   "id": 124,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which feature automatically moves objects to cheaper storage classes after a set number of days?",
+   "options": [
+    "S3 Block Public Access",
+    "S3 Lifecycle rules",
+    "S3 Versioning alone",
+    "S3 bucket policy"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Lifecycle rules can transition or expire objects."
+  },
+  {
+   "id": 125,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which setting helps prevent any bucket or object from being exposed publicly by mistake?",
+   "options": [
+    "S3 Intelligent-Tiering",
+    "S3 Transfer Acceleration",
+    "S3 Lifecycle",
+    "S3 Block Public Access"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "It overrides policies and ACLs that would grant public access, and is on by default for new buckets."
+  },
+  {
+   "id": 126,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "How can a company grant another AWS account read access to all objects in a bucket?",
+   "options": [
+    "Add a security group to the bucket",
+    "Share the root password",
+    "Attach an EBS volume",
+    "Add a bucket policy"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Bucket policies are JSON resource-based policies."
+  },
+  {
+   "id": 127,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which statement about S3 encryption is correct?",
+   "options": [
+    "Encryption requires an EC2 instance",
+    "Only archived objects can be encrypted",
+    "S3 cannot encrypt data",
+    "New objects are encrypted at rest by default"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "SSE-S3 is the default; SSE-KMS is an option."
+  },
+  {
+   "id": 128,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which storage class is BEST for frequently accessed data?",
+   "options": [
+    "S3 Standard-IA",
+    "S3 Glacier Deep Archive",
+    "S3 Glacier Flexible Retrieval",
+    "S3 Standard"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Standard has no retrieval fee and millisecond access."
+  },
+  {
+   "id": 129,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Data has unknown or changing access patterns. Which class optimizes cost automatically?",
+   "options": [
+    "S3 Intelligent-Tiering",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA",
+    "S3 Standard"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "It moves objects between access tiers based on use."
+  },
+  {
+   "id": 130,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Data is accessed rarely but must be available immediately and stored across multiple AZs. Which class fits?",
+   "options": [
+    "S3 Standard-IA",
+    "S3 One Zone-IA",
+    "S3 Glacier Flexible Retrieval",
+    "S3 Glacier Deep Archive"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Lower storage price with a retrieval fee."
+  },
+  {
+   "id": 131,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Easily re-creatable, infrequently accessed data needs rapid access at lower cost than Standard-IA. Which class fits?",
+   "options": [
+    "S3 Standard",
+    "S3 Intelligent-Tiering",
+    "S3 One Zone-IA",
+    "S3 Glacier Deep Archive"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "It is stored in one AZ, so use it only for data you can recreate."
+  },
+  {
+   "id": 132,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which S3 feature can host a website made of HTML, CSS and images without servers?",
+   "options": [
+    "S3 static website hosting",
+    "S3 Lifecycle",
+    "S3 Versioning",
+    "S3 Object Lock"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "S3 serves static content only."
+  },
+  {
+   "id": 133,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which feature copies objects automatically to a bucket in another Region?",
+   "options": [
+    "EBS Multi-Attach",
+    "S3 Cross-Region Replication",
+    "S3 Lifecycle expiration",
+    "S3 Block Public Access"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "Replication requires versioning on both buckets."
+  },
+  {
+   "id": 134,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "A company must stop records from being changed or deleted for seven years. Which feature helps?",
+   "options": [
+    "S3 Intelligent-Tiering",
+    "S3 static hosting",
+    "S3 Object Lock",
+    "S3 Transfer Acceleration"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Object Lock provides write-once-read-many protection."
+  },
+  {
+   "id": 135,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which speeds up uploads to a bucket from users far away?",
+   "options": [
+    "S3 Object Lock",
+    "S3 Transfer Acceleration",
+    "S3 Versioning",
+    "S3 One Zone-IA"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "It routes uploads through edge locations."
+  },
+  {
+   "id": 136,
+   "section": "Session 10: Amazon S3 and Storage Classes",
+   "question": "Which are valid uses of Amazon S3? (Choose TWO.)",
+   "options": [
+    "Boot volume for an EC2 instance",
+    "Data lake for analytics",
+    "Running an operating system",
+    "Backup and restore",
+    "Executing application code"
+   ],
+   "answer": [
+    "B",
+    "D"
+   ],
+   "explanation": "Boot volumes need block storage; code needs compute."
+  },
+  {
+   "id": 137,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which is the lowest-cost S3 storage class for data kept for years and rarely accessed?",
+   "options": [
+    "S3 Standard-IA",
+    "S3 Glacier Instant Retrieval",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Standard retrieval completes within 12 hours."
+  },
+  {
+   "id": 138,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Archive data is accessed about once a quarter but must be returned in milliseconds. Which class fits?",
+   "options": [
+    "S3 Glacier Deep Archive",
+    "S3 Glacier Instant Retrieval",
+    "S3 Glacier Flexible Retrieval",
+    "S3 Standard"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "It combines archive pricing with immediate access."
+  },
+  {
+   "id": 139,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which retrieval option for S3 Glacier Flexible Retrieval typically returns data in 1 to 5 minutes?",
+   "options": [
+    "Standard",
+    "Deep",
+    "Bulk",
+    "Expedited"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Standard typically takes 3-5 hours and Bulk 5-12 hours."
+  },
+  {
+   "id": 140,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "What is the minimum storage duration charge for S3 Glacier Deep Archive?",
+   "options": [
+    "90 days",
+    "30 days",
+    "1 day",
+    "180 days"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Glacier Instant and Flexible Retrieval are 90 days; the IA classes are 30 days."
+  },
+  {
+   "id": 141,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Several Linux EC2 instances in different AZs need to share the same file system. Which service should be used?",
+   "options": [
+    "Amazon EBS gp3",
+    "Instance store",
+    "S3 Glacier",
+    "Amazon EFS"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "EFS is a managed, elastic NFS file system."
+  },
+  {
+   "id": 142,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which statement about Amazon EFS is correct?",
+   "options": [
+    "It grows and shrinks automatically as files are added and removed",
+    "You must pre-provision a fixed disk size",
+    "It can be used by only one instance at a time",
+    "It is object storage"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "You pay for what you store."
+  },
+  {
+   "id": 143,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "A Windows application needs a fully managed shared file system using the SMB protocol. Which service fits?",
+   "options": [
+    "Amazon FSx for Windows File Server",
+    "Amazon S3 Glacier",
+    "Instance store",
+    "Amazon EFS"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "EFS uses NFS; FSx for Windows uses SMB."
+  },
+  {
+   "id": 144,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which file system is designed for high-performance computing and machine learning?",
+   "options": [
+    "Amazon FSx for Lustre",
+    "AWS Backup",
+    "S3 One Zone-IA",
+    "Amazon FSx for Windows File Server"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Lustre is a parallel high-performance file system."
+  },
+  {
+   "id": 145,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which service connects on-premises applications to AWS cloud storage in a hybrid setup?",
+   "options": [
+    "AWS Elastic Beanstalk",
+    "Amazon EC2 Auto Scaling",
+    "Amazon CloudFront",
+    "AWS Storage Gateway"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "It offers file, volume and tape interfaces."
+  },
+  {
+   "id": 146,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "A company wants to replace physical backup tapes without changing its backup software. Which should it use?",
+   "options": [
+    "Volume Gateway",
+    "S3 File Gateway",
+    "Amazon EFS",
+    "Tape Gateway"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Tape Gateway presents a virtual tape library."
+  },
+  {
+   "id": 147,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "On-premises servers need to store files as S3 objects using NFS or SMB. Which gateway type fits?",
+   "options": [
+    "Volume Gateway",
+    "Tape Gateway",
+    "S3 File Gateway",
+    "Internet gateway"
+   ],
+   "answer": [
+    "C"
+   ],
+   "explanation": "Files written to the share become objects in S3."
+  },
+  {
+   "id": 148,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "On-premises applications need iSCSI block storage volumes backed up to AWS. Which gateway type fits?",
+   "options": [
+    "NAT gateway",
+    "Tape Gateway",
+    "S3 File Gateway",
+    "Volume Gateway"
+   ],
+   "answer": [
+    "D"
+   ],
+   "explanation": "Volume Gateway supports cached and stored volumes."
+  },
+  {
+   "id": 149,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "A company needs to move many terabytes from an on-premises NFS server to Amazon EFS over the network, with automation and integrity checks. Which service fits?",
+   "options": [
+    "AWS DataSync",
+    "AWS Artifact",
+    "Amazon CloudFront",
+    "AWS Elastic Beanstalk"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "DataSync is built for online data transfer."
+  },
+  {
+   "id": 150,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which correctly match a service with its storage type? (Choose TWO.)",
+   "options": [
+    "Amazon EFS - file storage",
+    "Amazon EBS - block storage",
+    "Amazon EFS - object storage",
+    "Amazon S3 - block storage",
+    "Amazon EBS - archive-only storage"
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "explanation": "S3 is object, EBS is block, EFS and FSx are file."
+  },
+  {
+   "id": 151,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "Which Storage Gateway type gives on-premises users cached SMB access to Amazon FSx for Windows File Server?",
+   "options": [
+    "Volume Gateway",
+    "FSx File Gateway",
+    "S3 File Gateway",
+    "Tape Gateway"
+   ],
+   "answer": [
+    "B"
+   ],
+   "explanation": "It is in your syllabus, but AWS closed it to new customers in October 2024."
+  },
+  {
+   "id": 152,
+   "section": "Session 11: Glacier, EFS, FSx, Storage Gateway, DataSync",
+   "question": "What is the typical completion time for a Standard retrieval from S3 Glacier Deep Archive?",
+   "options": [
+    "Within 12 hours",
+    "Within 5 minutes",
+    "Within 30 days",
+    "Within milliseconds"
+   ],
+   "answer": [
+    "A"
+   ],
+   "explanation": "Bulk retrieval from Deep Archive completes within 48 hours."
+  }
+ ]
+}

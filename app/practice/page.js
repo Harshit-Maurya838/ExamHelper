@@ -1,0 +1,345 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import awsSet from "../../data/aws-clf-c02.json";
+import { validateSet } from "../../lib/validate.mjs";
+import { TopBar } from "../chrome";
+import { Staple } from "../SampleSheet";
+import s from "../notes.module.css";
+import p from "./practice.module.css";
+
+const STORAGE_KEY = "examhelper.sets";
+const BUILTIN = { id: "builtin-aws", builtin: true, ...validateSet(awsSet) };
+const LETTERS = "ABCDEFGH";
+
+const AI_PROMPT = `You are helping me build a practice quiz. Read the syllabus or question paper I have attached and reply with ONLY valid JSON (no markdown code fences, no extra text) in exactly this format:
+
+{
+  "title": "Short name of the exam or subject",
+  "questions": [
+    {
+      "section": "Unit or topic name",
+      "question": "The question text",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "answer": ["B"],
+      "explanation": "One or two sentences on why that answer is correct"
+    }
+  ]
+}
+
+Rules:
+- If I attached questions, use those questions. If I attached a syllabus, write exam-style multiple-choice questions that cover every topic in it.
+- Use 4 options per question. For "Choose TWO" questions use 5 options and put both letters in "answer", e.g. ["A", "D"].
+- "answer" uses option letters: A is the first option, B the second, and so on.
+- Write at least 50 questions, grouped by "section". Every answer must be correct and the explanation must support it.
+- If the output is too long for one reply, give the first part as a complete JSON object, and give the next part as another complete JSON object when I say "continue".`;
+
+const shuffle = (a) => {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+
+const PenLoop = () => (
+  <svg viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M120 8 C 50 2, 6 20, 6 46 C 6 74, 70 86, 128 83 C 190 80, 216 64, 214 40 C 212 16, 170 4, 92 12" />
+  </svg>
+);
+
+export default function Practice() {
+  const [userSets, setUserSets] = useState([]);
+  const [quiz, setQuiz] = useState(null); // { key, title, questions }
+
+  useEffect(() => {
+    try {
+      setUserSets(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
+    } catch {
+      setUserSets([]);
+    }
+  }, []);
+
+  const saveUserSets = (sets) => {
+    setUserSets(sets);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(sets));
+  };
+
+  return (
+    <div className={s.page}>
+      <TopBar width={860} />
+      <main className={p.main}>
+        {quiz ? (
+          <Quiz key={quiz.key} quiz={quiz} onExit={() => setQuiz(null)} onRetry={(questions) => setQuiz({ ...quiz, key: Date.now(), questions })} />
+        ) : (
+          <>
+            <h1 className={p.h1}>Your question sets</h1>
+            <p className={p.intro}>Pick a set and practise. Everything stays in this browser: no account, no server.</p>
+            {[BUILTIN, ...userSets].map((set) => (
+              <SetSheet
+                key={set.id}
+                set={set}
+                onStart={(questions, label) => setQuiz({ key: Date.now(), title: `${set.title} · ${label}`, questions })}
+                onDelete={set.builtin ? null : () => confirm(`Delete "${set.title}" from this browser?`) && saveUserSets(userSets.filter((x) => x.id !== set.id))}
+              />
+            ))}
+            <Importer onImport={(set) => saveUserSets([...userSets, { ...set, id: `set-${Date.now()}` }])} />
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
+
+function SetSheet({ set, onStart, onDelete }) {
+  const sections = useMemo(
+    () =>
+      [...new Set(set.questions.map((q) => q.section))].map((name, k) => ({
+        name,
+        num: name.match(/^Session (\d+): /)?.[1] ?? k + 1,
+        title: name.replace(/^Session \d+: /, ""),
+        count: set.questions.filter((q) => q.section === name).length,
+      })),
+    [set]
+  );
+  const examSize = Math.min(65, set.questions.length);
+  return (
+    <section className={`${s.sheet} ${p.setSheet}`} aria-label={set.title}>
+      <Staple className={s.staple} />
+      <h2 className={p.setTitle}>{set.title}</h2>
+      <p className={p.meta}>
+        {set.questions.length} questions · {sections.length} {sections.length === 1 ? "section" : "sections"} · {set.builtin ? "built in" : "saved in this browser"}
+      </p>
+      <div className={p.actions}>
+        <button className={s.cta} onClick={() => onStart(set.questions, "All questions")}>Practise all in order</button>
+        <button className={p.btn} onClick={() => onStart(shuffle(set.questions), "Shuffled")}>Shuffle all</button>
+        <button className={p.btn} onClick={() => onStart(shuffle(set.questions).slice(0, examSize), `Mock exam (${examSize})`)}>Mock exam ({examSize} random)</button>
+      </div>
+      {sections.length > 1 && (
+        <>
+          <h3 className={p.tocHead}>Or practise one section</h3>
+          <ol className={s.toc}>
+            {sections.map((x) => (
+              <li key={x.name}>
+                <button className={p.tocBtn} onClick={() => onStart(set.questions.filter((q) => q.section === x.name), x.title)}>
+                  <span className={s.tocNum}>{x.num}</span>
+                  <span className={`${s.tocTitle} ${p.tocTitle}`}>{x.title}</span>
+                  <span className={s.tocLeader} aria-hidden="true" />
+                  <span className={s.tocCount}>{x.count} Qs</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      {onDelete && (
+        <p className={p.sheetFoot}>
+          <button className={p.quiet} onClick={onDelete}>Delete this set</button>
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Quiz({ quiz, onExit, onRetry }) {
+  const { questions } = quiz;
+  const [i, setI] = useState(0);
+  const [picked, setPicked] = useState([]);
+  const [checked, setChecked] = useState(false);
+  const [wrong, setWrong] = useState([]);
+  const sheetRef = useRef(null);
+  const done = i >= questions.length;
+  const q = questions[i];
+  const quit = () => (i === 0 && !checked) || done || confirm("Quit this practice? Your progress in it will be lost.") ? onExit() : null;
+
+  // Bring the new question into view when the student pressed Next far down a long question on a phone.
+  useEffect(() => {
+    const top = sheetRef.current?.getBoundingClientRect().top;
+    if (top < 0) sheetRef.current.scrollIntoView({ block: "start" });
+  }, [i]);
+
+  // Laptop shortcuts: A-E (or 1-5) pick an option, Enter checks or moves on.
+  const onKey = useRef(null);
+  useEffect(() => {
+    const handler = (e) => !e.ctrlKey && !e.metaKey && !e.altKey && onKey.current?.(e);
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, []);
+
+  if (done) {
+    const score = questions.length - wrong.length;
+    return (
+      <section className={`${s.sheet} ${p.quizSheet}`} ref={sheetRef}>
+        <Staple className={s.staple} />
+        <p className={p.runHead}><span>{quiz.title}</span></p>
+        <h2 className={p.setTitle}>Marked.</h2>
+        <div className={p.scoreRow}>
+          <p className={p.score}>
+            <PenLoop />
+            {score}/{questions.length}
+          </p>
+          <p className={p.scoreNote}>
+            {Math.round((score / questions.length) * 100)}% correct.{" "}
+            {wrong.length ? `${wrong.length} to go over again.` : "Nothing to go over again."}
+          </p>
+        </div>
+        <div className={p.actions}>
+          {wrong.length > 0 && <button className={s.cta} onClick={() => onRetry(wrong)}>Retry the {wrong.length} I got wrong</button>}
+          <button className={wrong.length ? p.btn : s.cta} onClick={() => onRetry(shuffle(questions))}>Try again, shuffled</button>
+          <button className={p.btn} onClick={onExit}>Back to sets</button>
+        </div>
+      </section>
+    );
+  }
+
+  const multi = q.answer.length > 1;
+  const isRight = (sel) => sel.length === q.answer.length && sel.every((l) => q.answer.includes(l));
+  const check = (sel = picked) => {
+    setChecked(true);
+    if (!isRight(sel)) setWrong([...wrong, q]);
+  };
+  // A single-answer question is marked the moment you pick, like a teacher marking the sheet.
+  const toggle = (l) => {
+    if (checked) return;
+    if (!multi) {
+      setPicked([l]);
+      return check([l]);
+    }
+    setPicked(picked.includes(l) ? picked.filter((x) => x !== l) : picked.length < q.answer.length ? [...picked, l] : picked);
+  };
+  const next = () => {
+    setI(i + 1);
+    setPicked([]);
+    setChecked(false);
+  };
+  const canCheck = picked.length === q.answer.length;
+  onKey.current = (e) => {
+    if (e.target.closest("button, textarea, input") && e.key === "Enter") return; // let the focused button handle Enter itself
+    const k = e.key.toUpperCase();
+    const idx = /^[1-8]$/.test(k) ? Number(k) - 1 : LETTERS.indexOf(k);
+    if (k.length === 1 && idx >= 0 && idx < q.options.length) toggle(LETTERS[idx]);
+    else if (e.key === "Enter") checked ? next() : canCheck && check();
+  };
+
+  return (
+    <section className={`${s.sheet} ${p.quizSheet}`} ref={sheetRef}>
+      <Staple className={s.staple} />
+      <div className={p.runHead}>
+        <span>{q.section}</span>
+        <span className={s.qNo}>Q{i + 1}/{questions.length}</span>
+      </div>
+      <div className={p.progress} role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={i}>
+        <span style={{ width: `${(i / questions.length) * 100}%` }} />
+      </div>
+      {wrong.length > 0 && <p className={p.wrongCount}>{wrong.length} wrong so far</p>}
+
+      <h2 className={`${s.sheetQ} ${p.question}`} id="q-text">{q.question}</h2>
+      <p className={p.hint}>
+        {multi ? `Choose ${q.answer.length}, then check.` : "Choose one."}
+        <span className={p.keys}> Keys A–{LETTERS[q.options.length - 1]} to pick, Enter to {multi ? "check or " : ""}go on.</span>
+      </p>
+      <ul className={s.opts} aria-labelledby="q-text">
+        {q.options.map((opt, k) => {
+          const l = LETTERS[k];
+          const isPicked = picked.includes(l);
+          const inAnswer = q.answer.includes(l);
+          const state = !checked ? "" : inAnswer ? "" : isPicked ? s.isWrong : s.isOther;
+          return (
+            <li key={l}>
+              <button className={`${s.opt} ${state} ${isPicked ? s.isPicked : ""}`} onClick={() => toggle(l)} aria-pressed={isPicked} aria-disabled={checked}>
+                <span className={s.optLetter}>
+                  {l}
+                  {checked && inAnswer && !isPicked && (
+                    <svg className={s.penCircle} viewBox="0 0 40 40" aria-label="Correct answer">
+                      <path pathLength="1" d="M21 4 C 8 3, 2 14, 5 24 C 8 35, 26 38, 34 28 C 40 19, 35 6, 22 5 C 17 5, 12 7, 10 10" />
+                    </svg>
+                  )}
+                </span>
+                <span className={s.optText}>
+                  <span className={s.hlBar} aria-hidden="true" />
+                  {opt}
+                </span>
+                {checked && inAnswer && isPicked && (
+                  <svg className={s.penTick} viewBox="0 0 40 32" aria-label="Correct">
+                    <path pathLength="1" d="M4 17 C 8 19, 12 23, 15 28 C 20 18, 28 8, 37 3" />
+                  </svg>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className={s.verdict} aria-live="polite">
+        {checked && (
+          <p className={s.penNote}>
+            {isRight(picked) ? "Correct! " : `Not quite. It's ${q.answer.join(" and ")}. `}
+            {q.explanation}
+          </p>
+        )}
+      </div>
+      <div className={p.quizFoot}>
+        {checked ? (
+          <button className={s.cta} onClick={next} autoFocus>{i + 1 === questions.length ? "See my score" : "Next question"}</button>
+        ) : multi ? (
+          <button className={s.cta} disabled={!canCheck} onClick={() => check()}>Check answer</button>
+        ) : (
+          <span />
+        )}
+        <button className={p.quiet} onClick={quit}>Quit</button>
+      </div>
+    </section>
+  );
+}
+
+function Importer({ onImport }) {
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const load = (raw) => {
+    try {
+      // Tolerate an AI wrapping its reply in ```json fences.
+      const set = validateSet(JSON.parse(raw.trim().replace(/^```(?:json)?\s*|```$/g, "")));
+      onImport(set);
+      setText("");
+      setMsg({ ok: true, text: `Added "${set.title}" with ${set.questions.length} questions. It's above, ready to practise.` });
+    } catch (e) {
+      setMsg({ ok: false, text: e instanceof SyntaxError ? `That isn't valid JSON: ${e.message}` : e.message });
+    }
+  };
+
+  return (
+    <section className={`${s.sheet} ${p.setSheet}`} id="own" aria-labelledby="own-h">
+      <Staple className={s.staple} />
+      <h2 className={p.setTitle} id="own-h">Add your own question set</h2>
+      <ol className={p.steps}>
+        <li>Copy the prompt below.</li>
+        <li>Open any AI chat (Claude, ChatGPT, Gemini…), attach your syllabus or question paper PDF, and paste the prompt.</li>
+        <li>Save the JSON it gives you as a <code>.json</code> file and upload it, or paste it in the box.</li>
+      </ol>
+      <div className={p.promptHead}>
+        <h3 className={p.tocHead}>The prompt</h3>
+        <button
+          className={p.btn}
+          onClick={() =>
+            navigator.clipboard.writeText(AI_PROMPT).then(
+              () => { setCopied(true); setTimeout(() => setCopied(false), 2000); },
+              () => setMsg({ ok: false, text: "Couldn't copy automatically. Select the prompt text and copy it by hand." })
+            )
+          }
+        >
+          {copied ? "Copied" : "Copy prompt"}
+        </button>
+      </div>
+      <pre className={p.prompt} tabIndex={0}>{AI_PROMPT}</pre>
+
+      <h3 className={p.tocHead}>Upload or paste the JSON</h3>
+      <input className={p.file} type="file" aria-label="Upload a JSON file" accept=".json,application/json" onChange={(e) => e.target.files[0]?.text().then(load).finally(() => (e.target.value = ""))} />
+      <textarea className={p.paste} rows={6} aria-label="Paste JSON" placeholder='{"title": "...", "questions": [...]}' value={text} onChange={(e) => setText(e.target.value)} />
+      <button className={s.cta} disabled={!text.trim()} onClick={() => load(text)}>Add pasted set</button>
+      <div aria-live="polite">{msg && <p className={s.penNote}>{msg.text}</p>}</div>
+      <p className={p.sheetFoot}>Sets are saved in this browser&apos;s local storage only. Clearing site data removes them.</p>
+    </section>
+  );
+}

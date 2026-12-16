@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T13:42:25+00:00",
+  "title": "Design System: ExamHelper",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Copy Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.002 95)",
+          "oklch(25% 0.003 95)",
+          "oklch(37% 0.004 95)",
+          "oklch(49% 0.005 95)",
+          "oklch(61% 0.005 95)",
+          "oklch(73% 0.004 95)",
+          "oklch(85% 0.003 95)",
+          "oklch(95% 0.002 95)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Fresh Sheet",
+        "canonical": "#fcfbf8",
+        "tonalRamp": [
+          "oklch(15% 0.002 95)",
+          "oklch(25% 0.003 95)",
+          "oklch(37% 0.003 95)",
+          "oklch(49% 0.005 95)",
+          "oklch(61% 0.005 95)",
+          "oklch(73% 0.003 95)",
+          "oklch(85% 0.003 95)",
+          "oklch(95% 0.002 95)"
+        ]
+      },
+      "toner": {
+        "role": "neutral",
+        "displayName": "Toner Black",
+        "canonical": "#1c1b19",
+        "tonalRamp": [
+          "oklch(15% 0.001 80)",
+          "oklch(25% 0.002 80)",
+          "oklch(37% 0.003 80)",
+          "oklch(49% 0.004 80)",
+          "oklch(61% 0.004 80)",
+          "oklch(73% 0.003 80)",
+          "oklch(85% 0.002 80)",
+          "oklch(95% 0.001 80)"
+        ]
+      },
+      "toner-soft": {
+        "role": "neutral",
+        "displayName": "Faded Toner",
+        "canonical": "#4a4843",
+        "tonalRamp": [
+          "oklch(15% 0.003 80)",
+          "oklch(25% 0.004 80)",
+          "oklch(37% 0.006 80)",
+          "oklch(49% 0.007 80)",
+          "oklch(61% 0.007 80)",
+          "oklch(73% 0.006 80)",
+          "oklch(85% 0.004 80)",
+          "oklch(95% 0.003 80)"
+        ]
+      },
+      "highlighter": {
+        "role": "primary",
+        "displayName": "Fluorescent Highlighter",
+        "canonical": "#f6eb2c",
+        "tonalRamp": [
+          "oklch(15% 0.063 105)",
+          "oklch(25% 0.095 105)",
+          "oklch(37% 0.133 105)",
+          "oklch(49% 0.171 105)",
+          "oklch(61% 0.171 105)",
+          "oklch(73% 0.133 105)",
+          "oklch(85% 0.095 105)",
+          "oklch(95% 0.063 105)"
+        ]
+      },
+      "red-pen": {
+        "role": "secondary",
+        "displayName": "Red Pen",
+        "canonical": "#a50e27",
+        "tonalRamp": [
+          "oklch(15% 0.06 18)",
+          "oklch(25% 0.09 18)",
+          "oklch(37% 0.126 18)",
+          "oklch(49% 0.162 18)",
+          "oklch(61% 0.162 18)",
+          "oklch(73% 0.126 18)",
+          "oklch(85% 0.09 18)",
+          "oklch(95% 0.06 18)"
+        ]
+      },
+      "blue-pen": {
+        "role": "tertiary",
+        "displayName": "Blue Pen",
+        "canonical": "#1f3fb5",
+        "tonalRamp": [
+          "oklch(15% 0.063 266)",
+          "oklch(25% 0.095 266)",
+          "oklch(37% 0.133 266)",
+          "oklch(49% 0.171 266)",
+          "oklch(61% 0.171 266)",
+          "oklch(73% 0.133 266)",
+          "oklch(85% 0.095 266)",
+          "oklch(95% 0.063 266)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Handout Title",
+        "purpose": "Hero and closing headlines."
+      },
+      "headline": {
+        "displayName": "Section Title",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Question",
+        "purpose": "The question on a sheet."
+      },
+      "body": {
+        "displayName": "Photocopy Text",
+        "purpose": "All reading content."
+      },
+      "label": {
+        "displayName": "Running Head",
+        "purpose": "Running heads, hints, footers in faded toner."
+      },
+      "pen": {
+        "displayName": "Pen",
+        "purpose": "Annotations, verdicts, pen links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 1px 2px rgba(28,27,25,0.12), 0 18px 34px -18px rgba(28,27,25,0.45)",
+        "purpose": "Sheets resting on the table."
+      },
+      {
+        "name": "copier-vignette",
+        "value": "inset 0 0 0 1px rgba(28,27,25,0.06), inset 0 0 38px rgba(28,27,25,0.13), inset 6px 0 14px -8px rgba(28,27,25,0.35)",
+        "purpose": "Inside every sheet, with the multiply edge band."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 2px 0 rgba(28,27,25,0.25), 0 10px 22px -12px rgba(28,27,25,0.5)",
+        "purpose": "Highlighter CTA at rest; deepens on hover."
+      },
+      {
+        "name": "toner-bleed",
+        "value": "text-shadow: 0 0 0.6px rgba(28,27,25,0.45)",
+        "purpose": "Print text only; never pen or highlighter."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-lift",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "CTA straighten-and-rise, 0.2s."
+      },
+      {
+        "name": "ease-sweep",
+        "value": "cubic-bezier(0.3, 0.7, 0.2, 1)",
+        "purpose": "Highlighter sweeps: 0.7s on load, 0.45s on answer pick; scroll-driven via view() below the fold."
+      },
+      {
+        "name": "pen-draw",
+        "value": "0.45s ease-out, 0.4s delay",
+        "purpose": "Red-pen ticks and circles drawing on via stroke-dashoffset. Static under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Highlighter Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view: highlighter block with a toner border, tilted -1deg.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Start AWS practice</a>",
+      "css": ".ds-cta{display:inline-block;padding:14px 26px 13px;font-family:Archivo,sans-serif;font-weight:800;font-stretch:110%;font-size:19px;color:#1c1b19;text-decoration:none;background:#f6eb2c;border:2.5px solid #1c1b19;border-radius:3px 5px 3px 6px;box-shadow:0 2px 0 rgba(28,27,25,.25),0 10px 22px -12px rgba(28,27,25,.5);transform:rotate(-1deg);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}.ds-cta:hover{transform:rotate(0) translateY(-2px);box-shadow:0 3px 0 rgba(28,27,25,.25),0 16px 26px -12px rgba(28,27,25,.55)}.ds-cta:active{transform:rotate(0) translateY(1px)}.ds-cta:focus-visible{outline:2.5px solid #1f3fb5;outline-offset:3px}"
+    },
+    {
+      "name": "Pen Link",
+      "kind": "button",
+      "refersTo": "link-pen",
+      "description": "Secondary actions written in blue pen with a wavy underline.",
+      "html": "<a class=\"ds-pen-link\" href=\"#\">Bring your own syllabus</a>",
+      "css": ".ds-pen-link{font-family:Kalam,cursive;font-weight:700;font-size:21px;color:#1f3fb5;text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:6px}.ds-pen-link:hover{text-decoration-thickness:2.5px}.ds-pen-link:focus-visible{outline:2.5px solid #1f3fb5;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Photocopied Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Signature container: a stapled copy with copier edge and soft lift, slightly tilted.",
+      "html": "<div class=\"ds-sheet\"><svg class=\"ds-staple\" viewBox=\"0 0 34 12\"><path d=\"M3 9 L4 3.5 L30 2.5 L31 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><p class=\"ds-sheet-head\">CSE3015 · Session 1<b>Q10</b></p><p class=\"ds-sheet-q\">Which characteristic is this?</p></div>",
+      "css": ".ds-sheet{position:relative;max-width:420px;background:#fcfbf8;color:#1c1b19;font-family:Tinos,'Times New Roman',serif;padding:34px 34px 26px;border-radius:1px;transform:rotate(1.6deg);box-shadow:inset 0 0 0 1px rgba(28,27,25,.06),inset 0 0 30px rgba(28,27,25,.05),inset 6px 0 14px -8px rgba(28,27,25,.35),0 1px 2px rgba(28,27,25,.12),0 18px 34px -18px rgba(28,27,25,.45)}.ds-staple{position:absolute;top:12px;left:14px;width:34px;height:12px;transform:rotate(-36deg);opacity:.85}.ds-sheet-head{display:flex;justify-content:space-between;margin:0 0 18px;padding:0 0 8px 26px;font-size:14px;color:#4a4843;border-bottom:1.5px solid #1c1b19}.ds-sheet-head b{font-family:Archivo,sans-serif;font-weight:800;color:#1c1b19}.ds-sheet-q{font-weight:700;font-size:20px;line-height:1.4;margin:0}"
+    },
+    {
+      "name": "Answer Option",
+      "kind": "custom",
+      "refersTo": "option-letter",
+      "description": "Lettered option row; hover inks the letter circle, a pick sweeps highlighter under the text.",
+      "html": "<button class=\"ds-opt\"><span class=\"ds-opt-l\">B</span><span class=\"ds-opt-t\">Rapid elasticity</span></button>",
+      "css": ".ds-opt{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:7px 6px;font-family:Tinos,serif;font-size:18px;color:#1c1b19;border-radius:2px}.ds-opt-l{width:30px;height:30px;display:grid;place-items:center;border:1.5px solid #1c1b19;border-radius:50%;font-weight:700;font-size:15px;transition:background .15s,color .15s}.ds-opt:hover .ds-opt-l{background:#1c1b19;color:#fcfbf8}.ds-opt:focus-visible{outline:2.5px solid #1f3fb5;outline-offset:3px}.ds-opt:active .ds-opt-t{background:#f6eb2c}"
+    },
+    {
+      "name": "Highlighted Phrase",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Highlighter band behind key words, sweeping in from the left.",
+      "html": "<p class=\"ds-hl-p\">Notes that <mark class=\"ds-hl\">quiz you back</mark>.</p>",
+      "css": ".ds-hl-p{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;font-size:48px;line-height:.94;letter-spacing:-.03em;color:#1c1b19}.ds-hl{color:inherit;padding:0 .12em;background:linear-gradient(100deg,transparent .4%,#f6eb2c 1.2%,#f6eb2c 98.8%,transparent 99.6%) no-repeat 0 58%/100% 72%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .7s cubic-bezier(.3,.7,.2,1)}.ds-hl-p:hover .ds-hl{background-size:0% 72%}"
+    },
+    {
+      "name": "Red Pen Note",
+      "kind": "custom",
+      "refersTo": "note-red",
+      "description": "Verdicts and explanations written in red pen.",
+      "html": "<p class=\"ds-pen-note\">Not quite. It's D. Elasticity means scaling out and in to match demand.</p>",
+      "css": ".ds-pen-note{font-family:Kalam,cursive;color:#a50e27;font-size:20px;line-height:1.35;max-width:40ch;transform:rotate(-.8deg)}"
+    },
+    {
+      "name": "Top Strip",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Wordmark plus plain underlined print links.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-wm\" href=\"#\">ExamHelper</a><nav class=\"ds-nav\"><a href=\"#\">Report a problem</a><a href=\"#\"><b>Star on GitHub</b></a></nav></header>",
+      "css": ".ds-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 24px;background:#ffffff;color:#1c1b19;font-family:Tinos,serif}.ds-wm{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;font-size:22px;text-decoration:none;color:inherit}.ds-nav{display:flex;gap:22px;font-size:16px}.ds-nav a{color:inherit;text-underline-offset:4px}.ds-nav a:hover{text-decoration-thickness:2px}.ds-nav a:focus-visible{outline:2.5px solid #1f3fb5;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Xerox-Shop Notes",
+    "overview": "**Creative North Star: \"Xerox-Shop Notes\"**\n\nExamHelper looks like the photocopied notes from the xerox shop outside college, except these notes quiz you back. Everything sits on grainy toner-grey copy paper: print is toner-black with a faint bleed, the important phrases are swept in fluorescent highlighter, and the marking is done by hand in red and blue pen. Stapled sheets lie slightly askew on the table, with dark copier edges down their left and top.\n\nThere are three voices, and each has one job. Archivo, heavy and wide, is the handout title. Tinos is the photocopied text the student actually reads. Kalam is the pen: annotations, verdicts, explanations and secondary links. The page reads as a stack of real handouts, not as a SaaS template.\n\nThis system has been adopted on the landing page (`/`) only. The practice app (`/practice`, `app/globals.css`) still uses the older plain look (orange `#ff9900` accent, system-ui, white cards with a 10px radius). That look is not part of this system and should not be copied. It is a surface that has not moved into the world yet.",
+    "keyCharacteristics": [
+      "Grainy photocopy paper ground, with an SVG fractal-noise grain on both the table and the sheets",
+      "Toner-black print with a 0.6px toner-bleed text-shadow; pen and highlighter ink never bleed",
+      "Highlighter yellow is the one filled accent: the primary action and highlighted phrases",
+      "Red pen marks and judges; blue pen points and links",
+      "Sheets and pen notes sit at small tilts (between -4deg and 1.6deg)"
+    ],
+    "rules": [
+      {
+        "name": "The One Ink, One Meaning Rule",
+        "body": "Red pen judges, blue pen points, highlighter marks what matters. Don't swap them: a blue tick or a red link breaks the world.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Doesn't Bleed Rule",
+        "body": "Only toner print carries the bleed text-shadow. Pen text, highlighted text and the CTA set `text-shadow: none`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Hands Rule",
+        "body": "Archivo prints titles, Tinos prints content, Kalam is anything a person wrote on the copy. Never set reading content in Kalam, and never set a pen note in Tinos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide Title Rule",
+        "body": "Archivo is always heavy (800-900) and stretched (108-125% width) with tight negative tracking. It never appears at a regular weight or normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Paper Lifts Rule",
+        "body": "Sheets and the highlighter button are the only things that cast shadows. Headings, lists, links and notes sit flat on the paper.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put reading content on a sheet or directly on the paper ground in toner-black Tinos, and keep pen and highlighter for marking it up.",
+      "**Do** keep the highlighter-block button for the one primary action per view. Secondary actions are blue pen links with a wavy underline.",
+      "**Do** tilt sheets and pen notes slightly (within about ±4deg), and reduce the tilt on narrow screens.",
+      "**Do** draw marks (ticks, circles, arrows, staples) as inline SVG paths with round caps, in `currentColor` or a pen ink.",
+      "**Do** honor `prefers-reduced-motion`: sweeps and pen draws resolve to their final static state.",
+      "**Do** use the blue-pen 2.5px outline with a 3px offset for every focus state."
+    ],
+    "donts": [
+      "**Don't** use red pen for links or blue pen for judgement. Each ink has one meaning.",
+      "**Don't** set reading-length text in Kalam, or Archivo below heavy weight.",
+      "**Don't** put toner bleed on pen ink, highlighter text or the CTA.",
+      "**Don't** bring the practice app's legacy look (orange accent, system-ui, rounded white cards) onto surfaces that adopt this world."
+    ]
+  }
+}

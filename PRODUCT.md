@@ -35,7 +35,7 @@ There are no accounts, no server and no database. Any syllabus becomes a practic
 
 ## Evidence on Hand
 
-- `AWS_CLF-C02_Practice_Sessions_1-11.pdf`: original practice questions in the exam's style (not real AWS exam questions). Converted to `data/aws-clf-c02.json`.
+- `sample/AWS_CLF-C02_Practice_Sessions_1-11.pdf` (kept locally, not in the repo): original practice questions in the exam's style (not real AWS exam questions). Converted to `data/aws-clf-c02.json`.
 - There are no testimonials, user counts or pass-rate claims. Do not invent any.
 
 ## Product Principles

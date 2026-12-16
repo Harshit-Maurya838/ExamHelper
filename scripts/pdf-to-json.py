@@ -1,5 +1,5 @@
 # One-off: converts the AWS practice PDF text (pdftotext -layout) into the app's JSON format.
-# Usage: pdftotext -layout file.pdf out.txt && python3 scripts/pdf-to-json.py out.txt > data/aws-clf-c02.json
+# Usage: pdftotext -layout sample/file.pdf out.txt && python3 scripts/pdf-to-json.py out.txt > data/aws-clf-c02.json
 import json, re, sys
 
 text = open(sys.argv[1]).read()

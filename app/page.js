@@ -11,11 +11,6 @@ const sessions = [...new Set(questions.map((q) => q.section))].map((name) => {
 });
 const samples = [10, 26, 62, 121, 2].map((id) => questions.find((q) => q.id === id));
 
-export const metadata = {
-  title: "ExamHelper · Practice questions for any exam",
-  description: "Practise multiple-choice questions for any subject, with every answer explained. Featured: AWS Cloud Practitioner (CLF-C02). Free, no login.",
-};
-
 const PenArrow = ({ className }) => (
   <svg className={className} viewBox="0 0 120 60" aria-hidden="true">
     <path d="M4 40 C 30 12, 70 6, 108 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />

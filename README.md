@@ -14,6 +14,22 @@ npm run dev     # landing page: http://localhost:3000, practice app: /practice
 npm test        # checks the JSON validator and the built-in set
 ```
 
+## Deploy
+
+The site is fully static: every page is pre-rendered, and there is no database or server code.
+
+**Vercel (recommended):** import the GitHub repo at vercel.com/new and keep the defaults. No environment variables are needed. Vercel's production domain is used for share links, the sitemap and robots.txt.
+
+**Custom domain or another host:** set `NEXT_PUBLIC_SITE_URL` (e.g. `https://examhelper.example.com`) before building, then:
+
+```bash
+npm ci
+npm run build
+npm start        # Node 20.9 or newer
+```
+
+Included: page titles and descriptions, Open Graph and Twitter cards (with a generated share image), `robots.txt`, `sitemap.xml` and a web app manifest.
+
 ## JSON format
 
 ```json

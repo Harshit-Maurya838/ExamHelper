@@ -74,3 +74,5 @@ main.main { max-width: 860px; margin: 0 auto; padding: 28px 24px 72px; }
 .tabCount { font-family: var(--f-display), sans-serif; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
 .tabAdd { color: var(--blue); border-style: dashed; }
 .tabAdd[aria-selected="true"] { color: var(--toner); border-style: solid; }
+.tabGroup { flex: none; align-self: center; padding: 0 2px 0 6px; font-family: var(--f-pen), cursive; font-weight: 700; font-size: 16px; color: var(--blue); text-shadow: none; }
+.tabGroup:first-child { padding-left: 0; }

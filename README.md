@@ -14,6 +14,17 @@ npm run dev     # landing page: http://localhost:3000, practice app: /practice
 npm test        # checks the JSON validator and the built-in set
 ```
 
+## Featured sets vs. your own sets
+
+- **Featured sets** ship with the site and are curated by the owner. They live in `data/featured/` and appear for every visitor: in the "Featured" tabs on `/practice` and as contents sheets on the landing page.
+- **Your own sets** are added by each visitor through the AI prompt. They are saved only in that visitor's browser (`localStorage`) and appear under "Your sets".
+
+To feature a new set:
+
+1. Add its JSON file to `data/featured/`. It uses the same format the AI prompt produces (see below).
+2. Import it in `data/featured/index.js` and add one line to `FEATURED`, e.g. `{ id: "dbms-unit-2", short: "DBMS Unit 2", ...dbms }`. `short` is the tab label.
+3. Run `npm test`. It validates every JSON file in `data/featured/`.
+
 ## Deploy
 
 The site is fully static: every page is pre-rendered, and there is no database or server code.
@@ -41,7 +52,7 @@ Included: page titles and descriptions, Open Graph and Twitter cards (with a gen
 }
 ```
 
-To rebuild the built-in set from the PDF: put the PDF in `sample/` (ignored by git), then `pdftotext -layout sample/AWS_CLF-C02_Practice_Sessions_1-11.pdf q.txt && python3 scripts/pdf-to-json.py q.txt > data/aws-clf-c02.json`
+To rebuild the built-in set from the PDF: put the PDF in `sample/` (ignored by git), then `pdftotext -layout sample/AWS_CLF-C02_Practice_Sessions_1-11.pdf q.txt && python3 scripts/pdf-to-json.py q.txt > data/featured/aws-clf-c02.json`
 
 Found a problem? [Open an issue](https://github.com/Harshit-Maurya838/ExamHelper/issues/new). Like it? Star the repo ⭐
 

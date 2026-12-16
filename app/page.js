@@ -1,14 +1,22 @@
 import Link from "next/link";
-import awsSet from "../data/aws-clf-c02.json";
+import { FEATURED } from "../data/featured";
 import SampleSheet, { Staple } from "./SampleSheet";
 import s from "./notes.module.css";
 import { Footer, TopBar } from "./chrome";
 
-const questions = awsSet.questions;
-const sessions = [...new Set(questions.map((q) => q.section))].map((name) => {
-  const [num, title] = name.split(": ");
-  return { num: num.replace("Session ", ""), title, count: questions.filter((q) => q.section === name).length };
-});
+// Every featured set gets a contents sheet; sections named "Session N: ..." keep their number.
+const featured = FEATURED.map((set) => ({
+  ...set,
+  sections: [...new Set(set.questions.map((q) => q.section || "General"))].map((name, k) => ({
+    num: name.match(/^Session (\d+): /)?.[1] ?? k + 1,
+    title: name.replace(/^Session \d+: /, ""),
+    count: set.questions.filter((q) => (q.section || "General") === name).length,
+  })),
+}));
+// The hero's sample questions and lede come from the AWS set.
+const aws = featured.find((x) => x.id === "aws-clf-c02");
+const questions = aws.questions;
+const sessions = aws.sections;
 const samples = [10, 26, 62, 121, 2].map((id) => questions.find((q) => q.id === id));
 
 const PenArrow = ({ className }) => (
@@ -69,26 +77,30 @@ export default function Landing() {
         </section>
 
         <section className={s.contents} aria-labelledby="contents-h">
-          <div className={`${s.sheet} ${s.contentsSheet}`}>
-            <Staple className={s.staple} />
-            <h2 id="contents-h" className={s.h2}>Featured: AWS Cloud Practitioner</h2>
-            <ol className={s.toc}>
-              {sessions.map((x) => (
-                <li key={x.num}>
-                  <span className={s.tocNum}>{x.num}</span>
-                  <span className={s.tocTitle}>{x.title}</span>
-                  <span className={s.tocLeader} aria-hidden="true" />
-                  <span className={s.tocCount}>{x.count} Qs</span>
-                </li>
-              ))}
-            </ol>
-            <p className={s.sheetFootRun}>CSE3015 · CLF-C02 · {sessions.length} sessions</p>
-            <p className={s.marginRed}>
-              <svg viewBox="0 0 220 60" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M120 6 C 60 2, 8 12, 6 32 C 4 52, 70 58, 130 55 C 190 52, 216 42, 214 26 C 212 10, 170 3, 96 9" />
-              </svg>
-              {questions.length} questions, all explained
-            </p>
+          <div className={s.featuredStack}>
+            {featured.map((set, n) => (
+              <div key={set.id} className={`${s.sheet} ${s.contentsSheet}`}>
+                <Staple className={s.staple} />
+                <h2 id={n === 0 ? "contents-h" : undefined} className={s.h2}>Featured: {set.short}</h2>
+                <ol className={s.toc}>
+                  {set.sections.map((x) => (
+                    <li key={x.title}>
+                      <span className={s.tocNum}>{x.num}</span>
+                      <span className={s.tocTitle}>{x.title}</span>
+                      <span className={s.tocLeader} aria-hidden="true" />
+                      <span className={s.tocCount}>{x.count} Qs</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className={s.sheetFootRun}>{set.title} · {set.sections.length} sections</p>
+                <p className={s.marginRed}>
+                  <svg viewBox="0 0 220 60" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M120 6 C 60 2, 8 12, 6 32 C 4 52, 70 58, 130 55 C 190 52, 216 42, 214 26 C 212 10, 170 3, 96 9" />
+                  </svg>
+                  {set.questions.length} questions, all explained
+                </p>
+              </div>
+            ))}
           </div>
 
           <div className={s.modes}>

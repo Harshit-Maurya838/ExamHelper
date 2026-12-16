@@ -28,6 +28,7 @@ There are no accounts, no server and no database. Any syllabus becomes a practic
 
 - Next.js (App Router, plain JS). `/` is the landing page; `/practice` is the practice app (one client page). Sets are stored in the browser's `localStorage` under `examhelper.sets`.
 - No accounts, no server-side storage, no database. Keep it that way.
+- Two kinds of question sets. **Featured** sets are curated by the owner, ship with the app in `data/featured/`, and will grow over time (AWS CLF-C02 is the first). **Your sets** are added by each user through the AI prompt and stay in that user's browser only. Keep the two visibly separate in the UI.
 - Free and open source. "Report a problem" links to GitHub issues, and there is a link to star the repo at github.com/Harshit-Maurya838/ExamHelper.
 - Must keep working offline once the page has loaded. Offline support is required but not built yet.
 - Uploaded JSON is untrusted and is checked by `lib/validate.mjs`.
@@ -35,7 +36,7 @@ There are no accounts, no server and no database. Any syllabus becomes a practic
 
 ## Evidence on Hand
 
-- `sample/AWS_CLF-C02_Practice_Sessions_1-11.pdf` (kept locally, not in the repo): original practice questions in the exam's style (not real AWS exam questions). Converted to `data/aws-clf-c02.json`.
+- `sample/AWS_CLF-C02_Practice_Sessions_1-11.pdf` (kept locally, not in the repo): original practice questions in the exam's style (not real AWS exam questions). Converted to `data/featured/aws-clf-c02.json`.
 - There are no testimonials, user counts or pass-rate claims. Do not invent any.
 
 ## Product Principles

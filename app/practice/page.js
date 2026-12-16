@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import awsSet from "../../data/aws-clf-c02.json";
+import { FEATURED as FEATURED_RAW } from "../../data/featured";
 import { parseSetText, validateSet } from "../../lib/validate.mjs";
 import { Footer, TopBar } from "../chrome";
 import { Staple } from "../SampleSheet";
@@ -9,7 +9,8 @@ import s from "../notes.module.css";
 import p from "./practice.module.css";
 
 const STORAGE_KEY = "examhelper.sets";
-const BUILTIN = { id: "builtin-aws", builtin: true, short: "AWS Cloud Practitioner", ...validateSet(awsSet) };
+const FEATURED = FEATURED_RAW.map((x) => ({ ...validateSet(x), id: x.id, short: x.short, featured: true }));
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const OWN = "own"; // tab id of "Add your own set"
 const LETTERS = "ABCDEFGH";
 
@@ -53,7 +54,7 @@ const PenLoop = () => (
 export default function Practice() {
   const [userSets, setUserSets] = useState([]);
   const [quiz, setQuiz] = useState(null); // { key, title, questions }
-  const [active, setActive] = useState(BUILTIN.id); // which tab is open: a set id, or OWN
+  const [active, setActive] = useState(FEATURED[0].id); // which tab is open: a set id, or OWN
 
   useEffect(() => {
     try {
@@ -84,12 +85,13 @@ export default function Practice() {
             <h1 className={p.h1}>Your question sets</h1>
             <p className={p.intro}>Pick a set and practise. Everything stays in this browser: no account, no server.</p>
             <SetTabs
-              tabs={[...[BUILTIN, ...userSets].map((x) => ({ id: x.id, label: x.short || x.title, count: x.questions.length })), { id: OWN, label: "Add your own set", add: true }]}
+              featured={FEATURED.map((x) => ({ id: x.id, label: x.short || x.title, count: x.questions.length }))}
+              own={[...userSets.map((x) => ({ id: x.id, label: x.title, count: x.questions.length })), { id: OWN, label: "Add your own set", add: true }]}
               active={active}
               onSelect={setActive}
             />
             {(() => {
-              const set = [BUILTIN, ...userSets].find((x) => x.id === active);
+              const set = [...FEATURED, ...userSets].find((x) => x.id === active);
               return set ? (
                 <SetSheet
                   key={set.id}
@@ -97,12 +99,12 @@ export default function Practice() {
                   panelOf={set.id}
                   onStart={(questions, label) => setQuiz({ key: Date.now(), title: `${set.title} · ${label}`, questions })}
                   onDelete={
-                    set.builtin
+                    set.featured
                       ? null
                       : () => {
                           if (!confirm(`Delete "${set.title}" from this browser?`)) return;
                           saveUserSets(userSets.filter((x) => x.id !== set.id));
-                          setActive(BUILTIN.id);
+                          setActive(FEATURED[0].id);
                         }
                   }
                 />
@@ -125,7 +127,8 @@ export default function Practice() {
 }
 
 // Tabs to move between sets. Arrow keys move along the row, as with standard tabs.
-function SetTabs({ tabs, active, onSelect }) {
+function SetTabs({ featured, own, active, onSelect }) {
+  const tabs = [...featured, ...own];
   const listRef = useRef(null);
   // Keep the open tab visible: after adding a set the page may be scrolled down, and on phones the row scrolls sideways.
   useEffect(() => {
@@ -140,11 +143,15 @@ function SetTabs({ tabs, active, onSelect }) {
   };
   return (
     <div className={p.tabs} ref={listRef} role="tablist" aria-label="Question sets" onKeyDown={onKeyDown}>
-      {tabs.map((t) => (
+      {tabs.map((t, i) => [
+        (i === 0 || i === featured.length) && (
+          <span key={`g-${i}`} className={p.tabGroup} aria-hidden="true">{i === 0 ? "Featured" : "Your sets"}</span>
+        ),
         <button
           key={t.id}
           role="tab"
           id={`tab-${t.id}`}
+          aria-label={`${t.label}${t.count != null ? `, ${plural(t.count, "question")}` : ""}${t.add ? "" : i < featured.length ? ", featured" : ", your set"}`}
           aria-selected={t.id === active}
           aria-controls={`panel-${t.id}`}
           tabIndex={t.id === active ? 0 : -1}
@@ -153,8 +160,8 @@ function SetTabs({ tabs, active, onSelect }) {
         >
           <span className={p.tabLabel}>{t.add ? "+ " : ""}{t.label}</span>
           {t.count != null && <span className={p.tabCount}>{t.count}</span>}
-        </button>
-      ))}
+        </button>,
+      ])}
     </div>
   );
 }
@@ -176,7 +183,7 @@ function SetSheet({ set, onStart, onDelete, panelOf }) {
       <Staple className={s.staple} />
       <h2 className={p.setTitle}>{set.title}</h2>
       <p className={p.meta}>
-        {set.questions.length} questions · {sections.length} {sections.length === 1 ? "section" : "sections"} · {set.builtin ? "built in" : "saved in this browser"}
+        {plural(set.questions.length, "question")} · {plural(sections.length, "section")} · {set.featured ? "featured by ExamHelper" : "your set, saved in this browser"}
       </p>
       <div className={p.actions}>
         <button className={s.cta} onClick={() => onStart(set.questions, "All questions")}>Practise all in order</button>

@@ -1,5 +1,6 @@
 import "./globals.css";
 import { fontVars } from "./fonts";
+import RegisterSW from "./RegisterSW";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
 
 export const metadata = {
@@ -20,7 +21,10 @@ export const viewport = { themeColor: "#ffffff" };
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={fontVars}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <RegisterSW />
+      </body>
     </html>
   );
 }

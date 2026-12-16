@@ -2,17 +2,21 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FEATURED as FEATURED_RAW } from "../../data/featured";
+import { decodeSet } from "../../lib/share.mjs";
 import { parseSetText, validateSet } from "../../lib/validate.mjs";
 import { Footer, TopBar } from "../chrome";
 import { Staple } from "../SampleSheet";
 import s from "../notes.module.css";
+import { Exam, ExamResult, ExamSetup } from "./Exam";
+import Options, { LETTERS } from "./Options";
 import p from "./practice.module.css";
+import PrintView from "./PrintView";
+import { SharedImport, SharePanel } from "./Share";
+import { plural, sectionsOf, shuffle } from "./util";
 
 const STORAGE_KEY = "examhelper.sets";
-const FEATURED = FEATURED_RAW.map((x) => ({ ...validateSet(x), id: x.id, short: x.short, featured: true }));
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const FEATURED = FEATURED_RAW.map((x) => ({ ...validateSet(x), id: x.id, short: x.short, exam: x.exam, featured: true }));
 const OWN = "own"; // tab id of "Add your own set"
-const LETTERS = "ABCDEFGH";
 
 const AI_PROMPT = `You are helping me build a practice quiz. Read the syllabus or question paper I have attached and reply with ONLY valid JSON (no markdown code fences, no extra text) in exactly this format:
 
@@ -36,15 +40,6 @@ Rules:
 - Write at least 50 questions, grouped by "section". Every answer must be correct and the explanation must support it.
 - If the output is too long for one reply, give the first part as a complete JSON object, and give the next part as another complete JSON object when I say "continue".`;
 
-const shuffle = (a) => {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
-};
-
 const PenLoop = () => (
   <svg viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true">
     <path d="M120 8 C 50 2, 6 20, 6 46 C 6 74, 70 86, 128 83 C 190 80, 216 64, 214 40 C 212 16, 170 4, 92 12" />
@@ -53,8 +48,10 @@ const PenLoop = () => (
 
 export default function Practice() {
   const [userSets, setUserSets] = useState([]);
-  const [quiz, setQuiz] = useState(null); // { key, title, questions }
+  // What replaces the set list: { kind: "quiz" | "setup" | "exam" | "result" | "print", ... }; null shows the list.
+  const [mode, setMode] = useState(null);
   const [active, setActive] = useState(FEATURED[0].id); // which tab is open: a set id, or OWN
+  const [pendingShare, setPendingShare] = useState(null); // { set } or { error } from a #share= link
 
   useEffect(() => {
     try {
@@ -62,8 +59,16 @@ export default function Practice() {
     } catch {
       setUserSets([]);
     }
-    // The landing page's "Bring your own syllabus" links to /practice#own.
-    const fromHash = () => window.location.hash === "#own" && setActive(OWN);
+    // "#own" comes from the landing page's "Bring your own syllabus"; "#share=..." is a set shared by link.
+    const fromHash = () => {
+      const h = window.location.hash;
+      if (h === "#own") setActive(OWN);
+      if (!h.startsWith("#share=")) return;
+      setActive(OWN);
+      setMode(null);
+      decodeSet(h.slice(7)).then((set) => setPendingShare({ set }), () => setPendingShare({ error: true }));
+      history.replaceState(null, "", "/practice"); // keep the long code out of the address bar and history
+    };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
@@ -78,8 +83,30 @@ export default function Practice() {
     <div className={s.page}>
       <TopBar width={860} />
       <main className={p.main}>
-        {quiz ? (
-          <Quiz key={quiz.key} quiz={quiz} onExit={() => setQuiz(null)} onRetry={(questions) => setQuiz({ ...quiz, key: Date.now(), questions })} />
+        {mode?.kind === "quiz" ? (
+          <Quiz key={mode.key} quiz={mode} onExit={() => setMode(null)} onRetry={(questions) => setMode({ ...mode, key: Date.now(), questions })} />
+        ) : mode?.kind === "setup" ? (
+          <ExamSetup set={mode.set} onCancel={() => setMode(null)} onStart={(config) => setMode({ kind: "exam", set: mode.set, config, key: Date.now() })} />
+        ) : mode?.kind === "exam" ? (
+          <Exam
+            key={mode.key}
+            title={mode.set.title}
+            config={mode.config}
+            onQuit={() => setMode(null)}
+            onSubmit={(answers, timedOut) => setMode({ ...mode, kind: "result", answers, timedOut })}
+          />
+        ) : mode?.kind === "result" ? (
+          <ExamResult
+            title={mode.set.title}
+            config={mode.config}
+            answers={mode.answers}
+            timedOut={mode.timedOut}
+            onRetry={(questions) => setMode({ kind: "quiz", key: Date.now(), title: `${mode.set.title} · Missed in mock exam`, questions })}
+            onNewExam={() => setMode({ kind: "setup", set: mode.set })}
+            onBack={() => setMode(null)}
+          />
+        ) : mode?.kind === "print" ? (
+          <PrintView set={mode.set} onBack={() => setMode(null)} />
         ) : (
           <>
             <h1 className={p.h1}>Your question sets</h1>
@@ -97,7 +124,9 @@ export default function Practice() {
                   key={set.id}
                   set={set}
                   panelOf={set.id}
-                  onStart={(questions, label) => setQuiz({ key: Date.now(), title: `${set.title} · ${label}`, questions })}
+                  onStart={(questions, label) => setMode({ kind: "quiz", key: Date.now(), title: `${set.title} · ${label}`, questions })}
+                  onMock={() => setMode({ kind: "setup", set })}
+                  onPrint={() => setMode({ kind: "print", set })}
                   onDelete={
                     set.featured
                       ? null
@@ -109,13 +138,27 @@ export default function Practice() {
                   }
                 />
               ) : (
-                <Importer
-                  onImport={(set) => {
-                    const id = `set-${Date.now()}`;
-                    saveUserSets([...userSets, { ...set, id }]);
-                    setActive(id); // jump straight to the new set
-                  }}
-                />
+                <>
+                  {pendingShare && (
+                    <SharedImport
+                      pending={pendingShare}
+                      onDismiss={() => setPendingShare(null)}
+                      onAdd={() => {
+                        const id = `set-${Date.now()}`;
+                        saveUserSets([...userSets, { ...pendingShare.set, id }]);
+                        setPendingShare(null);
+                        setActive(id);
+                      }}
+                    />
+                  )}
+                  <Importer
+                    onImport={(set) => {
+                      const id = `set-${Date.now()}`;
+                      saveUserSets([...userSets, { ...set, id }]);
+                      setActive(id); // jump straight to the new set
+                    }}
+                  />
+                </>
               );
             })()}
           </>
@@ -166,18 +209,9 @@ function SetTabs({ featured, own, active, onSelect }) {
   );
 }
 
-function SetSheet({ set, onStart, onDelete, panelOf }) {
-  const sections = useMemo(
-    () =>
-      [...new Set(set.questions.map((q) => q.section))].map((name, k) => ({
-        name,
-        num: name.match(/^Session (\d+): /)?.[1] ?? k + 1,
-        title: name.replace(/^Session \d+: /, ""),
-        count: set.questions.filter((q) => q.section === name).length,
-      })),
-    [set]
-  );
-  const examSize = Math.min(65, set.questions.length);
+function SetSheet({ set, onStart, onMock, onPrint, onDelete, panelOf }) {
+  const sections = useMemo(() => sectionsOf(set), [set]);
+  const [sharing, setSharing] = useState(false);
   return (
     <section className={`${s.sheet} ${p.setSheet}`} aria-label={set.title} role="tabpanel" id={`panel-${panelOf}`} aria-labelledby={`tab-${panelOf}`}>
       <Staple className={s.staple} />
@@ -188,8 +222,13 @@ function SetSheet({ set, onStart, onDelete, panelOf }) {
       <div className={p.actions}>
         <button className={s.cta} onClick={() => onStart(set.questions, "All questions")}>Practise all in order</button>
         <button className={p.btn} onClick={() => onStart(shuffle(set.questions), "Shuffled")}>Shuffle all</button>
-        <button className={p.btn} onClick={() => onStart(shuffle(set.questions).slice(0, examSize), `Mock exam (${examSize})`)}>Mock exam ({examSize} random)</button>
+        <button className={p.btn} onClick={onMock}>Timed mock exam</button>
       </div>
+      <p className={p.tools}>
+        <button className={p.quiet} onClick={onPrint}>Print or save as PDF</button>
+        {!set.featured && <button className={p.quiet} onClick={() => setSharing(!sharing)} aria-expanded={sharing}>Share with classmates</button>}
+      </p>
+      {sharing && <SharePanel set={set} onClose={() => setSharing(false)} />}
       {sections.length > 1 && (
         <>
           <h3 className={p.tocHead}>Or practise one section</h3>
@@ -313,37 +352,7 @@ function Quiz({ quiz, onExit, onRetry }) {
         {multi ? `Choose ${q.answer.length}, then check.` : "Choose one."}
         <span className={p.keys}> Keys A–{LETTERS[q.options.length - 1]} to pick, Enter to {multi ? "check or " : ""}go on.</span>
       </p>
-      <ul className={s.opts} aria-labelledby="q-text">
-        {q.options.map((opt, k) => {
-          const l = LETTERS[k];
-          const isPicked = picked.includes(l);
-          const inAnswer = q.answer.includes(l);
-          const state = !checked ? "" : inAnswer ? "" : isPicked ? s.isWrong : s.isOther;
-          return (
-            <li key={l}>
-              <button className={`${s.opt} ${state} ${isPicked ? s.isPicked : ""}`} onClick={() => toggle(l)} aria-pressed={isPicked} aria-disabled={checked}>
-                <span className={s.optLetter}>
-                  {l}
-                  {checked && inAnswer && !isPicked && (
-                    <svg className={s.penCircle} viewBox="0 0 40 40" aria-label="Correct answer">
-                      <path pathLength="1" d="M21 4 C 8 3, 2 14, 5 24 C 8 35, 26 38, 34 28 C 40 19, 35 6, 22 5 C 17 5, 12 7, 10 10" />
-                    </svg>
-                  )}
-                </span>
-                <span className={s.optText}>
-                  <span className={s.hlBar} aria-hidden="true" />
-                  {opt}
-                </span>
-                {checked && inAnswer && isPicked && (
-                  <svg className={s.penTick} viewBox="0 0 40 32" aria-label="Correct">
-                    <path pathLength="1" d="M4 17 C 8 19, 12 23, 15 28 C 20 18, 28 8, 37 3" />
-                  </svg>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      <Options q={q} picked={picked} checked={checked} onToggle={checked ? null : toggle} labelledBy="q-text" />
       <div className={s.verdict} aria-live="polite">
         {checked && (
           <p className={s.penNote}>

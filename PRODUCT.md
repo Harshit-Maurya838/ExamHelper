@@ -30,9 +30,10 @@ There are no accounts, no server and no database. Any syllabus becomes a practic
 - No accounts, no server-side storage, no database. Keep it that way.
 - Two kinds of question sets. **Featured** sets are curated by the owner, ship with the app in `data/featured/`, and will grow over time (AWS CLF-C02 is the first). **Your sets** are added by each user through the AI prompt and stay in that user's browser only. Keep the two visibly separate in the UI.
 - Free and open source. "Report a problem" links to GitHub issues, and there is a link to star the repo at github.com/Harshit-Maurya838/ExamHelper.
-- Must keep working offline once the page has loaded. Offline support is required but not built yet.
+- Works offline: `public/sw.js` caches both pages and their assets on the first visit (production only). Bump its `VERSION` whenever you change it.
 - Uploaded JSON is untrusted and is checked by `lib/validate.mjs`.
-- Undecided: whether there will be a timed mock exam, progress saved across sessions, or export/sharing of sets.
+- Built: a timed mock exam (optional negative marking; a scaled-score estimate for featured sets with an `exam` preset), sharing your own sets by link or QR code (the set travels in the `#share=` hash, so no server), and print or save as PDF.
+- Undecided: progress saved across sessions, spaced review, and a weak-topic report.
 
 ## Evidence on Hand
 

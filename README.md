@@ -3,7 +3,11 @@
 Practise multiple-choice exam questions in the browser. There is no database: question sets you add are saved in your browser's local storage.
 
 - **Built-in set:** AWS Cloud Practitioner (CLF-C02), Sessions 1-11, 152 questions (converted from a PDF question bank, which is not included in the repo).
-- **Modes:** all questions in order, shuffled, a 65-question mock exam, or one section. You see the answer and explanation after each question, and at the end you can retry the ones you got wrong.
+- **Practice:** all questions in order, shuffled, or one section. You see the answer and explanation after each question, and at the end you can retry the ones you got wrong.
+- **Timed mock exam:** choose the number of questions, the time and optional negative marking (−¼, −⅓ or −1). Answers are marked at the end, like a real exam. You can move between questions, the exam submits itself when time runs out, and you can review every miss. A full-length AWS mock (65 questions in 90 minutes) also gives a rough scaled score against the 700 pass mark.
+- **Works offline:** after one visit, the site opens and works with no internet, and it can be installed to a phone's home screen.
+- **Share with classmates:** your own sets can be shared as a link (and a QR code for smaller sets). The whole set is packed into the link, so nothing is uploaded.
+- **Print or save as PDF:** any set as a clean question paper, with the answer key at the end.
 - **Bring your own set:** copy the prompt shown on the page, give it to any AI chat along with your syllabus or question PDF, then upload or paste the JSON it returns.
 
 ## Run

@@ -1,3 +1,9 @@
 /* Base only. The look lives in app/notes.module.css (shared) and each route's module. */
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fff; }
+
+/* Print / Save as PDF: only the question paper. */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  @page { margin: 16mm 14mm; }
+}
